@@ -1,0 +1,6543 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AlatherCoins v0.3.3</title>
+
+<style>
+:root{
+  --bg:#06121c;
+  --panel:#0b1c2a;
+  --panel2:#10283a;
+  --line:#1a4960;
+  --cyan:#35dcff;
+  --green:#32e875;
+  --yellow:#ffd45a;
+  --red:#ff5d6c;
+  --purple:#b889ff;
+  --text:#f1f7fa;
+  --muted:#8da7b5;
+  --shadow:0 9px 26px rgba(0,0,0,.28);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Tahoma,sans-serif;
+}
+
+body{padding-bottom:calc(72px + var(--safe-bottom));}
+button,input,select{font:inherit}
+button{border:0;cursor:pointer}
+
+.app{
+  max-width:700px;
+  margin:auto;
+}
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  min-height:62px;
+  padding-top:calc(8px + var(--safe-top));
+  height:calc(62px + var(--safe-top));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 14px;
+  background:rgba(6,18,28,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.brand img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  border-radius:50%;
+}
+
+.brand strong{
+  color:var(--cyan);
+  font-size:18px;
+}
+
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:2px;
+}
+
+.menu-btn{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:var(--panel2);
+  color:white;
+  font-size:24px;
+  border:1px solid var(--line);
+}
+
+.content{padding:14px}
+
+.page{display:none}
+.page.active{display:block}
+
+.page-title{
+  margin:4px 0 14px;
+  font-size:22px;
+}
+
+.page-subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin:-7px 0 15px;
+}
+
+.card{
+  background:linear-gradient(145deg,var(--panel),#081724);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:15px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+
+.card-title{
+  font-weight:bold;
+  margin-bottom:12px;
+  font-size:15px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.stat{
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px;
+}
+
+.stat .label{
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:6px;
+}
+
+.stat .value{
+  font-size:19px;
+  font-weight:bold;
+  word-break:break-word;
+}
+
+.cyan{color:var(--cyan)}
+.green{color:var(--green)}
+.yellow{color:var(--yellow)}
+.red{color:var(--red)}
+.purple{color:var(--purple)}
+
+.progress{
+  height:9px;
+  border-radius:20px;
+  background:#06121a;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+
+.progress>div{
+  height:100%;
+  width:0;
+  background:var(--cyan);
+  transition:width .3s;
+}
+
+.btn{
+  width:100%;
+  min-height:44px;
+  padding:10px 14px;
+  border-radius:12px;
+  color:white;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  margin-top:8px;
+}
+
+.btn.primary{
+  background:linear-gradient(135deg,#087c9d,#0b526b);
+  border-color:#27c9eb;
+}
+
+.btn.green{
+  background:linear-gradient(135deg,#11783c,#0d552c);
+  border-color:#31dc76;
+}
+
+.btn.red{
+  background:linear-gradient(135deg,#852c39,#5e2029);
+  border-color:#ff5969;
+}
+
+.btn.purple{
+  background:linear-gradient(135deg,#55368c,#38235e);
+  border-color:#b889ff;
+}
+
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.btn-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.mining-hero{
+  text-align:center;
+  padding:18px 10px;
+}
+
+.mining-status{
+  color:var(--muted);
+  margin-bottom:5px;
+  font-size:13px;
+}
+
+.mining-timer{
+  font-size:38px;
+  font-weight:bold;
+  letter-spacing:2px;
+  color:var(--cyan);
+  margin:8px 0;
+}
+
+.mining-rate{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.mining-icon{
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  margin:0 auto 5px;
+}
+
+.currency-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+
+.currency-option{
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 8px;
+  text-align:center;
+}
+
+.currency-option.selected{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 1px var(--cyan) inset;
+  color:var(--cyan);
+}
+
+.miner-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.miner-card{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(145deg,var(--panel),#091925);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:11px;
+}
+
+.miner-card.maxed{
+  border-color:rgba(50,232,117,.65);
+}
+
+.miner-image{
+  width:76px;
+  height:76px;
+  flex:none;
+  object-fit:contain;
+  background:#06121c;
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+
+.miner-info{
+  min-width:0;
+  flex:1;
+}
+
+.miner-name{
+  font-weight:bold;
+  font-size:15px;
+  margin-bottom:5px;
+}
+
+.miner-meta{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.miner-price{
+  color:var(--yellow);
+  font-weight:bold;
+  margin-top:3px;
+  font-size:12px;
+}
+
+.miner-owned{
+  color:var(--green);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.miner-level{
+  color:var(--cyan);
+  font-size:11px;
+  margin-top:3px;
+}
+
+.miner-buy{
+  width:100px;
+  flex:none;
+}
+
+.ledger{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.ledger-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:var(--panel2);
+  border-radius:11px;
+  padding:10px;
+  font-size:12px;
+}
+
+.ledger-desc{min-width:0}
+
+.ledger-time{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+}
+
+.profile-head{text-align:center}
+
+.avatar{
+  width:76px;
+  height:76px;
+  margin:auto;
+  border-radius:50%;
+  background:var(--panel2);
+  border:2px solid var(--cyan);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+}
+
+.field{margin-bottom:11px}
+
+.field label{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.field input,
+.field select{
+  width:100%;
+  background:#061722;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:11px;
+  outline:none;
+}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(0,0,0,.65);
+}
+
+.overlay.show{display:block}
+
+.drawer{
+  position:absolute;
+  top:0;
+  right:0;
+  width:min(330px,88vw);
+  height:100%;
+  height:100dvh;
+  overflow-y:auto;
+  padding-top:calc(15px + var(--safe-top));
+  padding-bottom:calc(20px + var(--safe-bottom));
+  background:#071824;
+  border-left:1px solid var(--line);
+  padding:15px;
+}
+
+.drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+
+.drawer-head strong{color:var(--cyan)}
+
+.close-menu{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:var(--panel2);
+  color:white;
+  font-size:20px;
+}
+
+.menu-item{
+  width:100%;
+  text-align:right;
+  background:transparent;
+  color:white;
+  padding:13px 10px;
+  border-bottom:1px solid rgba(26,73,96,.55);
+  border-radius:8px;
+}
+
+.menu-item:hover{background:var(--panel2)}
+
+.bottom-nav{
+  position:fixed;
+  z-index:150;
+  bottom:0;
+  left:0;
+  right:0;
+  height:calc(72px + var(--safe-bottom));
+  padding-bottom:calc(7px + var(--safe-bottom));
+  background:rgba(6,18,28,.97);
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:7px 6px;
+  backdrop-filter:blur(12px);
+}
+
+.bottom-nav button{
+  background:transparent;
+  color:var(--muted);
+  border-radius:12px;
+  font-size:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+
+.bottom-nav button.active{
+  background:var(--panel2);
+  color:var(--cyan);
+}
+
+.bottom-icon{font-size:21px}
+
+.toast{
+  position:fixed;
+  z-index:500;
+  left:50%;
+  bottom:calc(88px + var(--safe-bottom));
+  transform:translateX(-50%) translateY(20px);
+  background:#102b3b;
+  border:1px solid var(--cyan);
+  color:white;
+  padding:11px 16px;
+  border-radius:12px;
+  max-width:90%;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+.note{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.badge{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:10px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--cyan);
+}
+
+.day-list{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+}
+
+.day{
+  text-align:center;
+  padding:9px 3px;
+  border-radius:9px;
+  font-size:11px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+}
+
+.day.done{
+  color:var(--green);
+  border-color:var(--green);
+}
+
+.day.current{
+  color:var(--cyan);
+  border-color:var(--cyan);
+}
+
+/* REWARD LIST */
+
+.reward-summary{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.reward-summary .stat{text-align:center}
+
+.reward-progress{margin-top:10px}
+
+.reward-progress-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:7px;
+  font-size:12px;
+}
+
+.reward-progress-head strong{color:var(--cyan)}
+
+.reward-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.reward-card{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(145deg,var(--panel),#091925);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:11px;
+}
+
+.reward-icon{
+  width:48px;
+  height:48px;
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:13px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  font-size:25px;
+}
+
+.reward-info{
+  flex:1;
+  min-width:0;
+}
+
+.reward-name{
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:4px;
+}
+
+.reward-description{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+.reward-amount{
+  color:var(--yellow);
+  font-weight:bold;
+  font-size:12px;
+  margin-top:3px;
+}
+
+.reward-action{
+  width:115px;
+  flex:none;
+}
+
+.reward-action .btn{
+  margin-top:0;
+  font-size:11px;
+  padding:9px 6px;
+  min-height:42px;
+}
+
+.reward-card.claimed{
+  border-color:rgba(50,232,117,.45);
+}
+
+.reward-card.ready{
+  border-color:var(--green);
+}
+
+.reward-card.viewing{
+  border-color:var(--cyan);
+}
+
+.reward-total{
+  color:var(--green);
+  font-weight:bold;
+}
+
+/* MINI GAMES */
+
+.game-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.game-card{
+  background:linear-gradient(145deg,var(--panel),#091925);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px;
+}
+
+.game-card.active{
+  border-color:var(--purple);
+}
+
+.game-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.game-icon{
+  width:48px;
+  height:48px;
+  border-radius:13px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+  flex:none;
+}
+
+.game-info{
+  flex:1;
+  min-width:0;
+}
+
+.game-name{
+  font-weight:bold;
+  font-size:15px;
+}
+
+.game-description{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+  line-height:1.6;
+}
+
+.game-boost{
+  color:var(--yellow);
+  font-weight:bold;
+  font-size:13px;
+  margin-top:6px;
+}
+
+.game-status{
+  margin-top:8px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.game-countdown{
+  color:var(--green);
+  font-weight:bold;
+}
+
+.boost-total{
+  color:var(--purple);
+  font-size:24px;
+  font-weight:bold;
+}
+
+.boost-pill{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:rgba(184,137,255,.1);
+  border:1px solid var(--purple);
+  color:var(--purple);
+  font-size:11px;
+  margin:3px;
+}
+
+@media(max-width:430px){
+
+  .miner-image{
+    width:64px;
+    height:64px;
+  }
+
+  .miner-buy{
+    width:86px;
+  }
+
+  .mining-timer{
+    font-size:32px;
+  }
+
+  .reward-card{
+    gap:8px;
+  }
+
+  .reward-icon{
+    width:42px;
+    height:42px;
+    font-size:21px;
+  }
+
+  .reward-action{
+    width:100px;
+  }
+
+  .reward-action .btn{
+    font-size:10px;
+  }
+}
+
+@media(max-width:360px){
+
+  .reward-icon,
+  .game-icon{
+    display:none;
+  }
+
+  .reward-action{
+    width:92px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+
+  <div class="brand">
+
+    <img src="alathercoin_logo.png"
+         alt="AlatherCoins"
+         onerror="this.style.display='none'">
+
+    <div>
+      <strong>AlatherCoins</strong>
+      <small>Educational Mining Lightning</small>
+    </div>
+
+  </div>
+
+  <button class="menu-btn"
+          onclick="toggleMenu()">
+    ☰
+  </button>
+
+</header>
+
+
+<main class="content">
+
+<!-- HOME -->
+
+<section id="page-home" class="page active">
+
+  <h1 class="page-title">الرئيسية</h1>
+
+  <p class="page-subtitle">
+    لوحة مختصرة لحساب التجربة
+  </p>
+
+  <div class="card mining-hero">
+
+    <img src="miner_rig.png"
+         class="mining-icon"
+         alt="Mining Rig"
+         onerror="this.style.display='none'">
+
+    <div class="mining-status"
+         id="homeMiningStatus">
+      التعدين متوقف
+    </div>
+
+    <div class="mining-timer"
+         id="homeTimer">
+      00:00:00
+    </div>
+
+    <div class="mining-rate"
+         id="homeMiningRate">
+      0
+    </div>
+
+    <button class="btn primary"
+            id="homeMiningButton"
+            onclick="toggleMining()">
+      ⛏️ تشغيل التعدين
+    </button>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="stat">
+      <div class="label">رصيد ALC</div>
+      <div class="value cyan" id="homeALC">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Pending ALC</div>
+      <div class="value yellow" id="homePending">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Hashpower</div>
+      <div class="value" id="homeHash">0 H/s</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Boost الألعاب</div>
+      <div class="value purple" id="homeBoost">+0 H/s</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">اليوم</div>
+      <div class="value" id="homeDay">1 / 30</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">عملة التعدين</div>
+      <div class="value cyan" id="homeCurrency">BTC</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">
+      حالة الطاقة
+    </div>
+
+    <div class="progress">
+      <div id="homeEnergyBar"></div>
+    </div>
+
+    <div class="note" style="margin-top:7px">
+      الطاقة:
+      <span id="homeEnergy">100</span>%
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">
+      إجراءات سريعة
+    </div>
+
+    <div class="btn-row">
+
+      <button class="btn"
+              onclick="showPage('tasks')">
+        🎯 المهام
+      </button>
+
+      <button class="btn"
+              onclick="showPage('daily')">
+        🎁 اليومية
+      </button>
+
+    </div>
+
+    <div class="btn-row">
+
+      <button class="btn"
+              onclick="showPage('games')">
+        🎮 Mini-Games
+      </button>
+
+      <button class="btn"
+              onclick="showPage('store')">
+        🛒 Store
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="page-profile" class="page">
+
+  <h1 class="page-title">الملف الشخصي</h1>
+
+  <div class="card profile-head">
+
+    <div class="avatar">👤</div>
+
+    <h2 id="profileUsername">User</h2>
+
+    <span class="badge" id="profileLevel">
+      Level 1
+    </span>
+
+    <p class="note" id="profileId">
+      ALC-00000000
+    </p>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="stat">
+      <div class="label">تاريخ التسجيل</div>
+      <div class="value" id="profileDate">-</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">ALC المكتسبة</div>
+      <div class="value cyan" id="profileEarned">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">عدد الأجهزة</div>
+      <div class="value" id="profileMiners">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Hashpower</div>
+      <div class="value" id="profileHash">0 H/s</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Boost الألعاب</div>
+      <div class="value purple" id="profileBoost">+0 H/s</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">الإحالات</div>
+      <div class="value" id="profileReferrals">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">الأيام المكتملة</div>
+      <div class="value" id="profileDays">0 / 30</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">ملاحظة</div>
+
+    <div class="note">
+     الحساب في هذه النسخة تجريبي و
+	 محلي. جميع الأجهزة والتعزيزات والعملات محاكاة
+
+تعليمية وبعد الانتهاء من الإجراءات التجريبية سيتم إطلاق النسخة رسمياً وسيتم إضافة بوت التلجرام  .
+
+  </div>
+
+</section>
+
+
+<!-- WALLET -->
+
+<section id="page-wallet" class="page">
+
+  <h1 class="page-title">المحفظة</h1>
+
+  <p class="page-subtitle">
+    أرصدة تجريبية فقط
+  </p>
+
+  <div class="grid">
+
+    <div class="stat">
+      <div class="label">ALC</div>
+      <div class="value cyan" id="walletALC">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">BTC</div>
+      <div class="value" id="walletBTC">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">LTC</div>
+      <div class="value" id="walletLTC">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">DOGE</div>
+      <div class="value" id="walletDOGE">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">ETH</div>
+      <div class="value" id="walletETH">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">TON</div>
+      <div class="value" id="walletTON">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Pending ALC</div>
+      <div class="value yellow" id="walletPending">0</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">
+      المكافآت المعلقة
+    </div>
+
+    <div class="note">
+      الرصيد المعلق لا يمكن استخدامه في شراء الأجهزة
+      حتى تتم تسويته.
+    </div>
+
+    <button class="btn green"
+            onclick="releasePending()">
+      💳 تسوية المكافآت المعلقة
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">
+      سحب تجريبي
+    </div>
+
+    <div class="field">
+
+      <label>العملة</label>
+
+      <select id="withdrawCurrency">
+
+        <option value="ALC">ALC</option>
+        <option value="BTC">BTC</option>
+        <option value="LTC">LTC</option>
+        <option value="DOGE">DOGE</option>
+        <option value="ETH">ETH</option>
+        <option value="TON">TON</option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <label>المبلغ</label>
+
+      <input id="withdrawAmount"
+             type="number"
+             min="0"
+             step="any"
+             placeholder="أدخل المبلغ">
+
+    </div>
+
+    <button class="btn primary"
+            onclick="requestWithdrawal()">
+      💸 طلب سحب تجريبي
+    </button>
+
+    <div class="note" style="margin-top:8px">
+      هذا الطلب لا يرسل أي أموال حقيقية.
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">
+      سجل العمليات
+    </div>
+
+    <div id="walletLedger"
+         class="ledger"></div>
+
+  </div>
+
+</section>
+
+
+<!-- STORE -->
+
+<section id="page-store" class="page">
+
+  <h1 class="page-title">
+    Store Miners
+  </h1>
+
+  <p class="page-subtitle">
+    شراء وترقية أجهزة التعدين الافتراضية
+  </p>
+
+  <div class="card">
+
+    <div class="grid">
+
+      <div class="stat">
+        <div class="label">الرصيد المتاح</div>
+        <div class="value cyan"
+             id="storeBalance">
+          0 ALC
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">Hashpower الأجهزة</div>
+        <div class="value"
+             id="storeMinerHash">
+          0 H/s
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">Boost الألعاب</div>
+        <div class="value purple"
+             id="storeBoost">
+          +0 H/s
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">الإجمالي</div>
+        <div class="value green"
+             id="storeHash">
+          0 H/s
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:10px">
+      سعر الشراء الأساسي:
+      <strong class="yellow">
+        10 ALC لكل 1 H/s
+      </strong>
+      <br>
+      كل جهاز يحتوي على 10 مستويات.
+      زيادة الترقية = 20% من السرعة الأساسية.
+    </div>
+
+  </div>
+
+  <div id="minerList"
+       class="miner-list"></div>
+
+</section>
+
+
+<!-- CONTROL -->
+
+<section id="page-control" class="page">
+
+  <h1 class="page-title">
+    لوحة التحكم
+  </h1>
+
+  <p class="page-subtitle">
+    إدارة تجربة التعدين
+  </p>
+
+  <div class="card">
+
+    <div class="card-title">
+      حالة التعدين
+    </div>
+
+    <div class="grid">
+
+      <div class="stat">
+        <div class="label">الحالة</div>
+        <div class="value"
+             id="controlMiningStatus">
+          متوقف
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">العملة</div>
+        <div class="value cyan"
+             id="selectedCurrency">
+          BTC
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">Hashpower الأجهزة</div>
+        <div class="value"
+             id="controlMinerHash">
+          0 H/s
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">Boost الألعاب</div>
+        <div class="value purple"
+             id="controlBoost">
+          +0 H/s
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">الإجمالي</div>
+        <div class="value"
+             id="controlHash">
+          0 H/s
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">الطاقة</div>
+        <div class="value"
+             id="controlEnergy">
+          100%
+        </div>
+      </div>
+
+    </div>
+
+    <button class="btn primary"
+            onclick="toggleMining()"
+            id="controlMiningButton">
+      ⛏️ تشغيل التعدين
+    </button>
+
+  </div>
+
+
+  <div class="card">
+
+    <div class="card-title">
+      اختيار عملة التعدين
+    </div>
+
+    <div class="currency-grid">
+
+      <button class="currency-option"
+              data-currency="BTC"
+              onclick="changeMiningCurrency('BTC')">
+        ₿ BTC
+      </button>
+
+      <button class="currency-option"
+              data-currency="LTC"
+              onclick="changeMiningCurrency('LTC')">
+        Ł LTC
+      </button>
+
+      <button class="currency-option"
+              data-currency="DOGE"
+              onclick="changeMiningCurrency('DOGE')">
+        Ð DOGE
+      </button>
+
+      <button class="currency-option"
+              data-currency="ETH"
+              onclick="changeMiningCurrency('ETH')">
+        ♦ ETH
+      </button>
+
+      <button class="currency-option"
+              data-currency="TON"
+              onclick="changeMiningCurrency('TON')">
+        💎 TON
+      </button>
+
+      <button class="currency-option"
+              data-currency="ALC"
+              onclick="changeMiningCurrency('ALC')">
+         🐎ALC
+      </button>
+
+    </div>
+
+    <div class="note" style="margin-top:9px">
+      جميع العملات في القائمة قابلة للتعدين داخل
+      المحاكاة التعليمية، بما فيها ALC وTON.
+    </div>
+
+  </div>
+
+
+  <div class="card">
+
+    <div class="card-title">
+      معدل التعدين
+    </div>
+
+    <div class="stat">
+
+      <div class="label">
+        معدل الوحدة
+      </div>
+
+      <div class="value cyan">
+        0.000000412
+      </div>
+
+      <div class="note">
+        لكل 1 H/s في الساعة
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:9px">
+      مثال:
+      100 H/s × 0.000000412 =
+      <strong class="green">
+        0.0000412
+      </strong>
+      وحدة في الساعة.
+    </div>
+
+  </div>
+
+
+  <div class="card">
+
+    <div class="card-title">
+      الطاقة
+    </div>
+
+    <div class="progress">
+      <div id="controlEnergyBar"></div>
+    </div>
+
+    <div class="note" style="margin-top:7px">
+      الطاقة الحالية:
+      <span id="controlEnergyText">100</span>%
+    </div>
+
+    <button class="btn"
+            onclick="rechargeEnergy()">
+      ⚡ إعادة شحن الطاقة +20
+    </button>
+
+  </div>
+
+
+  <div class="card">
+
+    <div class="card-title">
+      اليوم التجريبي
+    </div>
+
+    <div class="grid">
+
+      <div class="stat">
+        <div class="label">اليوم الحالي</div>
+        <div class="value cyan"
+             id="controlDay">
+          0 / 30
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">الأيام المكتملة</div>
+        <div class="value"
+             id="controlCompletedDays">
+          0
+        </div>
+      </div>
+
+    </div>
+
+    <button class="btn green"
+            onclick="advanceDay()"
+            id="advanceDayButton">
+      ⏭️ الانتقال إلى اليوم التالي
+    </button>
+
+  </div>
+
+
+  <div class="card">
+
+    <div class="card-title">
+      الإيرادات المحاكاة
+    </div>
+
+    <div class="grid">
+
+      <div class="stat">
+        <div class="label">إجمالي الإيرادات</div>
+        <div class="value cyan"
+             id="controlRevenue">
+          0
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">Reward Pool</div>
+        <div class="value yellow"
+             id="controlPool">
+          0
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">المكافآت الموزعة</div>
+        <div class="value green"
+             id="controlRewards">
+          0
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">الربح المحاكى</div>
+        <div class="value"
+             id="controlProfit">
+          0
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MINING -->
+
+<section id="page-mining" class="page">
+
+  <h1 class="page-title">
+    ⛏️ التعدين
+  </h1>
+
+  <div class="card mining-hero">
+
+    <img src="miner_rig.png"
+         class="mining-icon"
+         alt="Miner"
+         onerror="this.style.display='none'">
+
+    <div class="mining-status"
+         id="miningStatus">
+      التعدين متوقف
+    </div>
+
+    <div class="mining-timer"
+         id="miningTimer">
+      00:00:00
+    </div>
+
+    <div class="mining-rate"
+         id="miningRate">
+      0
+    </div>
+
+    <button class="btn primary"
+            id="miningButton"
+            onclick="toggleMining()">
+      ⛏️ تشغيل التعدين
+    </button>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="stat">
+      <div class="label">العملة</div>
+      <div class="value cyan"
+           id="miningCurrency">
+        BTC
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Hashpower</div>
+      <div class="value"
+           id="miningHash">
+        0 H/s
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="label">Boost</div>
+      <div class="value purple"
+           id="miningBoost">
+        +0 H/s
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="label">الطاقة</div>
+      <div class="value"
+           id="miningEnergy">
+        100%
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="label">العائد / ساعة</div>
+      <div class="value green"
+           id="miningReward">
+        0
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="label">1 H/s / ساعة</div>
+      <div class="value cyan">
+        0.000000412
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- TASKS -->
+
+<section id="page-tasks" class="page">
+
+  <h1 class="page-title">
+    🎯 المهام والمكافآت
+  </h1>
+
+  <div class="card">
+
+    <div class="card-title">
+      مهام اليوم
+    </div>
+
+    <div class="stat">
+
+      <div class="label">المهمة الأولى</div>
+
+      <div class="value">
+        إكمال مهمة تجريبية
+      </div>
+
+      <div class="note">
+        مكافأة: 25 ALC
+      </div>
+
+      <button class="btn green"
+              onclick="claimTask('task1',25)">
+        استلام 25 ALC
+      </button>
+
+    </div>
+
+    <div class="stat" style="margin-top:9px">
+
+      <div class="label">
+        المهمة الثانية
+      </div>
+
+      <div class="value">
+        زيارة قسم المتجر
+      </div>
+
+      <div class="note">
+        مكافأة: 40 ALC
+      </div>
+
+      <button class="btn green"
+              onclick="claimTask('task2',40)">
+        استلام 40 ALC
+      </button>
+
+    </div>
+
+    <div class="stat" style="margin-top:9px">
+
+      <div class="label">
+        المهمة الثالثة
+      </div>
+
+      <div class="value">
+        تشغيل تجربة التعدين
+      </div>
+
+      <div class="note">
+        مكافأة: 60 ALC
+      </div>
+
+      <button class="btn green"
+              onclick="claimTask('task3',60)">
+        استلام 60 ALC
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- DAILY -->
+
+<section id="page-daily" class="page">
+
+  <h1 class="page-title">
+    🎁 المكافأة اليومية
+  </h1>
+
+  <div class="card">
+
+    <div class="mining-hero">
+
+      <div style="font-size:55px">🎁</div>
+
+      <h2>
+        مكافأة اليوم
+        <span id="dailyDay">1</span>
+      </h2>
+
+      <p class="note">
+        يمكنك استلام المكافأة مرة واحدة فقط
+        في اليوم التجريبي.
+      </p>
+
+      <button class="btn green"
+              onclick="claimDaily()"
+              id="dailyButton">
+        🎁 استلام 100 ALC
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FAUCET -->
+
+<section id="page-faucet" class="page">
+
+  <h1 class="page-title">
+    🚰 Faucet
+  </h1>
+
+  <div class="card">
+
+    <div class="mining-hero">
+
+      <div style="font-size:55px">🚰</div>
+
+      <h2>صنبور المكافآت</h2>
+
+      <p class="note">
+        مكافأة تجريبية يمكن استلامها مرة واحدة
+        في كل يوم.
+      </p>
+
+      <button class="btn primary"
+              onclick="claimFaucet()"
+              id="faucetButton">
+        استلام 50 ALC
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PTC -->
+
+<section id="page-ptc" class="page">
+
+  <h1 class="page-title">
+    👁️ PTC
+  </h1>
+
+  <p class="page-subtitle">
+    مشاهدة إعلانات تجريبية والحصول على ALC
+  </p>
+
+  <div class="card">
+
+    <div class="reward-summary">
+
+      <div class="stat">
+        <div class="label">إعلانات اليوم</div>
+        <div class="value cyan"
+             id="ptcProgressText">
+          0 / 15
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">مكافآت PTC اليوم</div>
+        <div class="value green"
+             id="ptcEarnedToday">
+          0 ALC
+        </div>
+      </div>
+
+    </div>
+
+    <div class="reward-progress">
+
+      <div class="reward-progress-head">
+        <span>التقدم</span>
+        <strong id="ptcProgressPercent">
+          0%
+        </strong>
+      </div>
+
+      <div class="progress">
+        <div id="ptcProgressBar"></div>
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:10px">
+
+      إجمالي المكافأة الممكنة:
+      <span class="reward-total">795 ALC</span>
+      يوميًا.
+
+      <br>
+
+      مدة المشاهدة:
+      5 ثوانٍ لكل إعلان.
+
+    </div>
+
+  </div>
+
+  <div id="ptcList"
+       class="reward-list"></div>
+
+</section>
+
+
+<!-- SHORTLINKS -->
+
+<section id="page-shortlinks" class="page">
+
+  <h1 class="page-title">
+    🔗 Shortlinks
+  </h1>
+
+  <p class="page-subtitle">
+    روابط مختصرة تجريبية داخل المحاكاة
+  </p>
+
+  <div class="card">
+
+    <div class="reward-summary">
+
+      <div class="stat">
+        <div class="label">الروابط المكتملة</div>
+        <div class="value cyan"
+             id="shortlinkProgressText">
+          0 / 15
+        </div>
+      </div>
+
+      <div class="stat">
+        <div class="label">مكافآت اليوم</div>
+        <div class="value green"
+             id="shortlinkEarnedToday">
+          0 ALC
+        </div>
+      </div>
+
+    </div>
+
+    <div class="reward-progress">
+
+      <div class="reward-progress-head">
+        <span>التقدم</span>
+        <strong id="shortlinkProgressPercent">
+          0%
+        </strong>
+      </div>
+
+      <div class="progress">
+        <div id="shortlinkProgressBar"></div>
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:10px">
+
+      إجمالي المكافأة الممكنة:
+      <span class="reward-total">945 ALC</span>
+      يوميًا.
+
+      <br>
+
+      جميع الروابط محاكاة محلية ولا تفتح
+      خدمات خارجية.
+
+    </div>
+
+  </div>
+
+  <div id="shortlinkList"
+       class="reward-list"></div>
+
+</section>
+
+
+<!-- MINI GAMES -->
+
+<section id="page-games" class="page">
+
+  <h1 class="page-title">
+    🎮 Mini-Games
+  </h1>
+
+  <p class="page-subtitle">
+    ألعاب تجريبية تمنح Boost مؤقتًا لقوة التعدين
+  </p>
+
+  <div class="card">
+
+    <div class="grid">
+
+      <div class="stat">
+
+        <div class="label">
+          Boost الحالي
+        </div>
+
+        <div class="boost-total"
+             id="gamesTotalBoost">
+          +0 H/s
+        </div>
+
+      </div>
+
+      <div class="stat">
+
+        <div class="label">
+          الألعاب النشطة
+        </div>
+
+        <div class="value cyan"
+             id="gamesActiveCount">
+          0 / 6
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:10px">
+      كل Boost يستمر لمدة
+      <strong class="yellow">72 ساعة</strong>
+      من وقت تفعيله ويمكن أن تتراكم التعزيزات.
+    </div>
+
+  </div>
+
+  <div id="gameList"
+       class="game-list"></div>
+
+</section>
+
+
+<!-- QUESTS -->
+
+<section id="page-quests" class="page">
+
+  <h1 class="page-title">
+    📋 Quests
+  </h1>
+
+  <div class="card">
+
+    <div class="card-title">
+      المهمة الأسبوعية التجريبية
+    </div>
+
+    <div class="stat">
+
+      <div class="label">
+        التقدم
+      </div>
+
+      <div class="progress">
+        <div id="questProgress"></div>
+      </div>
+
+      <div class="note" style="margin-top:7px">
+        <span id="questCount">0</span>
+        / 7 أيام
+      </div>
+
+      <button class="btn green"
+              onclick="claimQuest()">
+        استلام 200 ALC
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- REFERRALS -->
+
+<section id="page-referrals" class="page">
+
+  <h1 class="page-title">
+    👥 الإحالات
+  </h1>
+
+  <div class="card">
+
+    <div class="stat">
+
+      <div class="label">
+        كود الإحالة
+      </div>
+
+      <div class="value cyan"
+           id="referralCode">
+        ALC-REF
+      </div>
+
+    </div>
+
+    <div class="stat" style="margin-top:10px">
+
+      <div class="label">
+        عدد الإحالات
+      </div>
+
+      <div class="value"
+           id="referralCount">
+        0
+      </div>
+
+    </div>
+
+    <button class="btn primary"
+            onclick="demoReferral()">
+      👥 إضافة إحالة تجريبية
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- LEADERBOARD -->
+
+<section id="page-leaderboard" class="page">
+
+  <h1 class="page-title">
+    🏆 المتصدرون
+  </h1>
+
+  <div class="card">
+
+    <div class="ledger">
+
+      <div class="ledger-row">
+        <span>🥇 MinerKing</span>
+        <strong class="yellow">
+          1,250,000 ALC
+        </strong>
+      </div>
+
+      <div class="ledger-row">
+        <span>🥈 CryptoArab</span>
+        <strong>
+          850,000 ALC
+        </strong>
+      </div>
+
+      <div class="ledger-row">
+        <span>🥉 HashMaster</span>
+        <strong>
+          625,000 ALC
+        </strong>
+      </div>
+
+      <div class="ledger-row">
+        <span>👤 أنت</span>
+        <strong class="cyan"
+                id="leaderboardUser">
+          0 ALC
+        </strong>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- REPORT -->
+
+<section id="page-report" class="page">
+
+  <h1 class="page-title">
+    📊 التقرير
+  </h1>
+
+  <div class="grid">
+
+    <div class="stat">
+      <div class="label">إجمالي ALC المكتسبة</div>
+      <div class="value cyan"
+           id="reportEarned">
+        0
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="label">إجمالي التعدين</div>
+      <div class="value"
+           id="reportMining">
+        0
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="label">المكافآت</div>
+      <div class="value green"
+           id="reportRewards">
+        0
+      </div>
+    </div>
+
+    <div class="stat">
+      <div class="label">عمليات الشراء</div>
+      <div class="value"
+           id="reportPurchases">
+        0
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">
+      الأيام
+    </div>
+
+    <div id="reportDays"
+         class="day-list"></div>
+
+  </div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section id="page-settings" class="page">
+
+  <h1 class="page-title">
+    ⚙️ إعدادات التجربة
+  </h1>
+
+  <div class="card">
+
+    <div class="field">
+
+      <label>اسم المستخدم</label>
+
+      <input id="settingsUsername"
+             type="text"
+             maxlength="30"
+             placeholder="اسم المستخدم">
+
+    </div>
+
+    <div class="field">
+
+      <label>
+        الإيراد اليومي الأساسي المحاكى
+      </label>
+
+      <input id="settingsDailyRevenue"
+             type="number"
+             min="0"
+             step="0.01">
+
+    </div>
+
+    <div class="field">
+
+      <label>
+        نسبة Reward Pool %
+      </label>
+
+      <input id="settingsPoolPct"
+             type="number"
+             min="0"
+             max="100"
+             step="1">
+
+    </div>
+
+    <button class="btn primary"
+            onclick="saveSettings()">
+      💾 حفظ الإعدادات
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">
+      إدارة التجربة
+    </div>
+
+    <button class="btn red"
+            onclick="resetDemo()">
+      ♻️ إعادة ضبط التجربة بالكامل
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- VOUCHER SHOP & REDEMPTION -->
+<section id="page-vouchers" class="page">
+  <h1 class="page-title" data-i18n="voucherTitle">🎟️ متجر قسائم AlatherCoin</h1>
+  <p class="page-subtitle" data-i18n="voucherIntro">اشترِ قسيمة رقمية ثم استخدم رمزها والرقم السري لشحن رصيد ALC.</p>
+  <div class="card">
+    <div class="card-title" data-i18n="voucherRate">سعر التحويل المعتمد في المتجر</div>
+    <div class="value cyan">1 USD = 10,000 ALC</div>
+    <p class="note" data-i18n="voucherPending">طلبات الشراء تنشأ بحالة انتظار الدفع. لا تصدر القسيمة ولا يضاف الرصيد إلا بعد تأكيد الدفع من مزود الدفع أو الإدارة.</p>
+  </div>
+  <div class="card">
+    <div class="card-title" data-i18n="buyVoucher">شراء قسيمة</div>
+    <div class="field"><label data-i18n="priceUSD">قيمة القسيمة بالدولار</label><select id="voucherPrice" onchange="updateVoucherQuote()"><option value="1">$1 — 10,000 ALC</option><option value="5">$5 — 50,000 ALC</option><option value="10">$10 — 100,000 ALC</option><option value="20">$20 — 200,000 ALC</option><option value="50">$50 — 500,000 ALC</option></select></div>
+    <div class="note" id="voucherQuote">ستحصل على 10,000 ALC</div>
+    <button class="btn primary" onclick="createVoucherOrder()" data-i18n="createOrder">إنشاء طلب شراء</button>
+    <div class="note" id="voucherOrderResult"></div>
+  </div>
+  <div class="card">
+    <div class="card-title" data-i18n="redeemVoucher">شحن قسيمة</div>
+    <div class="field"><label data-i18n="voucherCode">رمز القسيمة</label><input id="voucherCodeInput" autocomplete="off" placeholder="ALC-XXXX-XXXX-XXXX"></div>
+    <div class="field"><label data-i18n="voucherPin">الرقم السري (4–6 أرقام)</label><input id="voucherPinInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"></div>
+    <button class="btn green" onclick="redeemVoucher()" data-i18n="redeemButton">شحن الرصيد</button>
+    <div class="note" id="voucherRedeemResult"></div>
+  </div>
+  <div class="card"><div class="card-title" data-i18n="voucherDetails">تفاصيل القسيمة بعد الإصدار</div><p class="note" data-i18n="voucherFields">رقم الطلب، تاريخ الإصدار، رصيد ALC، تكلفة الشراء، رمز القسيمة، والرقم السري. احتفظ بالرمز والرقم السري ولا تشاركهما.</p></div>
+</section>
+
+<!-- TERMS -->
+<section id="page-terms" class="page">
+<h1 class="page-title" data-i18n="terms">شروط الاستخدام والأحكام</h1>
+<div class="card terms-content" data-en="<h3>1. Acceptance and use</h3><p>These terms apply when you register, download or use the services. Read them before use.</p><h3>2. Intellectual property</h3><p>Company trademarks, copyrights, databases and intellectual property are owned by AlatherMiner to the extent protected by applicable law. Copying, modifying, reverse engineering, creating derivative copies or unauthorized translation is prohibited. Contact support to request another language. Violations may be referred to the appropriate legal authorities.</p><h3>3. Upgrades and fees</h3><ul><li>An introductory mining contract may be provided at first use, subject to service availability.</li><li>Purchases and upgrades are charged at the price shown; each miner has its own purchase contract and up to 10 upgrades.</li><li>Services may be updated. Any applicable fee, including non-FaucetPay withdrawal fees, must be disclosed before confirmation; users may cancel.</li></ul><h3>4. Mining and tasks</h3><p>Daily tasks reset at 00:00 service time and remain available for 24 hours. Mining options may include ALC, BTC, DOGE and ETH when actually supported. ALC may be earned from verified tasks, links, games and ads when available.</p><h3>5. User responsibilities</h3><p>Users must protect devices and credentials. Rooted devices, VPNs, IP spoofing or API tampering used to bypass controls may lead to review or restriction. Check wallet details carefully. Internet access is required and data/roaming charges are the user’s responsibility.</p><h3>6. Company responsibilities</h3><p>AlatherMiner makes reasonable efforts to secure and maintain services and may rely on third-party providers. Liability is governed by applicable law; this page does not waive statutory consumer rights.</p><h3>7. Updates and account restrictions</h3><p>Updates may be required. Services may change or be discontinued subject to applicable law and notice requirements. Suspected violations may lead to review and proportionate restrictions. Uncontested payable balances should be handled under applicable procedures.</p><h3>8. Changes and support</h3><p>Updated terms will be published here with an update date. Contact official support for questions or complaints.</p><p><b>Legal review required before commercial launch.</b></p>">
+<h3>1. شروط الموافقة والتعامل</h3><p>تسري هذه الشروط تلقائياً بمجرد تسجيل حساب على الموقع الإلكتروني أو تحميل التطبيق واستخدامه. يجب على المستخدم قراءة الأحكام بعناية قبل استخدام الخدمات.</p>
+<h3>2. حقوق الملكية الفكرية والقيود القانونية</h3><p>جميع العلامات التجارية وحقوق النشر وقواعد البيانات وحقوق الملكية الفكرية ملك حصري لشركة الأثير منير (AlatherMiner).</p><ul><li>يمنع نسخ التطبيق أو تعديل أي جزء منه.</li><li>يمنع استخدام العلامات التجارية التابعة للشركة بأي شكل.</li><li>يمنع محاولة استخراج شفرة المصدر أو إنشاء نسخ مشتقة.</li><li>لا يجوز ترجمة التطبيق أو إعادة توزيعه دون إذن؛ ويمكن طلب إضافة لغة عبر الدعم.</li></ul><p>تُعالج أي مخالفة وفق الأنظمة والاختصاصات القانونية المعمول بها، من خلال الممثل القانوني المعلن للشركة، سعود بن محمد المرزوق.</p>
+<h3>3. قواعد الاستخدام والترقيات والرسوم</h3><ul><li>يحصل المستخدم على عقد تعدين مجاني عند أول استخدام، وفق شروط الخدمة.</li><li>تتطلب ترقية جهاز التعدين أو شراء جهاز آخر دفع القيمة المعروضة، ولكل جهاز عقد شراء مستقل.</li><li>الحد الأقصى لكل جهاز هو 10 ترقيات.</li><li>يجوز للشركة تطوير الموقع والتطبيق وبوت Telegram وتحديث الخدمات.</li><li>قد تُفرض رسوم على بعض الخدمات، مثل السحب إلى محفظة غير FaucetPay. يجب عرض الرسوم وتفاصيلها قبل التأكيد، وللمستخدم حق المتابعة أو الإلغاء.</li></ul>
+<h3>4. نظام التعدين والمهام</h3><ul><li>تتجدد المهام يومياً عند الساعة 12:00 صباحاً وفق توقيت الخدمة، وتتاح لمدة 24 ساعة.</li><li>خيارات التعدين المعلنة: ALC وBTC وDOGE وETH، بحسب توافر الخدمة الفعلية.</li><li>يمكن كسب ALC من المهام والروابط والألعاب ومشاهدة الإعلانات عندما تكون هذه الميزات متاحة ومتحققاً منها.</li></ul>
+<h3>5. مسؤوليات المستخدم والالتزامات التقنية</h3><ul><li>المستخدم مسؤول عن حماية جهازه وبيانات الدخول إلى حسابه.</li><li>يُحظر استخدام أجهزة Root أو VPN أو التلاعب بعنوان IP أو واجهات API للتحايل على أنظمة الحماية؛ وقد يؤدي ذلك إلى تقييد الحساب بعد المراجعة.</li><li>الشراء المباشر عبر FaucetPay متاح بحسب تكامل الدفع الفعلي. يجب مراجعة بيانات المحفظة قبل الإيداع أو السحب.</li><li>يتطلب الاستخدام اتصالاً بالإنترنت، ويتحمل المستخدم رسوم البيانات والتجوال. قد تتأثر الخدمة بانقطاع الإنترنت أو نفاد البطارية.</li></ul>
+<h3>6. مسؤوليات الشركة</h3><p>تبذل الشركة جهوداً معقولة لتطوير الحماية واستمرارية الخدمات. وقد تعتمد بعض الميزات على مزودي خدمات ومنصات خارجية. تُعالج المسؤولية عن الأعطال والخسائر وفق القوانين المعمول بها، ولا تُعد هذه الصفحة بديلاً عن الحقوق النظامية للمستخدم.</p>
+<h3>7. التحديثات وإلغاء الحسابات</h3><ul><li>قد تتطلب مواصلة الاستخدام تثبيت تحديثات Android أو iOS.</li><li>قد تتوقف بعض الخدمات أو تتغير، مع نشر الإشعارات المناسبة متى تطلب النظام ذلك.</li><li>عند الاشتباه بمخالفة، يجوز تقييد الحساب والتحقيق فيها. وتُتاح للمستخدم فرصة معالجة الأمر وسحب الأرصدة المستحقة غير المتنازع عليها وفق الإجراءات والأنظمة السارية؛ ولا تُصادر الأرصدة تلقائياً لمجرد الاشتباه.</li></ul>
+<h3>8. التعديلات والدعم الفني</h3><p>يجوز تحديث الشروط ونشر النسخة المعدلة في هذه الصفحة مع بيان تاريخ التحديث. للاستفسارات والاعتراضات، يرجى التواصل مع قنوات الدعم الرسمية المنشورة على الموقع.</p>
+<p class="note">هذه صياغة تشغيلية أولية وليست مراجعة قانونية. ينبغي مراجعتها من مستشار قانوني قبل النشر التجاري، خصوصاً ما يتعلق بالاختصاص القضائي، الأصول الرقمية، المسؤولية والتعويض.</p>
+</div></section>
+
+<!-- COMPANY -->
+<section id="page-company" class="page">
+<h1 class="page-title" data-i18n="company">عن شركة الأثير منير</h1>
+<div class="card" data-en="<h3>AlatherMiner</h3><p>A digital platform associated with Alathercoin (ALC).</p><p><b>Declared owner/legal representative:</b> Saud bin Mohammed Al-Marzouq.</p><p><b>Declared location:</b> United States. Registered entity details and address should be confirmed before public launch.</p><h3>Platforms</h3><ul><li>Website</li><li>Android APK and iOS apps, subject to release availability</li><li>Telegram bot</li></ul><h3>Mining and digital assets</h3><p>The project roadmap includes virtual mining contracts, ALC, DOGE, BTC and ETH options, and ALC rewards for verified tasks, links, games and ads. A simulation is not evidence of real mining or revenue.</p><h3>Payments</h3><p>FaucetPay purchases are planned subject to a working integration. Other wallets may be added later. Fees must be disclosed before confirmation. An order number does not prove payment.</p><h3>Intellectual property</h3><p>Branding, content, software and databases are claimed by the company subject to applicable law. Unauthorized copying and distribution are prohibited.</p><h3>Privacy and security</h3><p>Account data should be processed under a separately published privacy policy. Keep devices updated and avoid rooting or network manipulation. Account restrictions should be reviewed fairly.</p><p><b>These details are supplied by the project owner and have not been independently verified.</b></p>">
+<h3>شركة الأثير منير (AlatherMiner)</h3><p>منصة رقمية مرتبطة بمشروع عملة الأثير كوين (Alathercoin / ALC).</p>
+<p><b>المالك والممثل القانوني المعلن:</b> سعود بن محمد المرزوق.</p><p><b>الموقع الجغرافي المعلن:</b> الولايات المتحدة الأمريكية. يجب استكمال بيانات الكيان القانوني والعنوان المسجل ورقم التسجيل قبل الاعتماد الرسمي.</p>
+<h3>المنصات والخدمات</h3><ul><li>الموقع الإلكتروني.</li><li>تطبيق Android (APK) وiOS بحسب توافر الإصدارات الرسمية.</li><li>بوت Telegram.</li></ul>
+<h3>التعدين والأصول</h3><p>تتضمن خارطة المشروع عقوداً وأجهزة تعدين افتراضية وخيارات ALC وDOGE وBTC وETH، إضافة إلى مكافآت ALC عبر المهام والروابط والألعاب والإعلانات. يجب التمييز بين المحاكاة وأي تعدين أو عائد فعلي، ولا تمثل الواجهة وحدها دليلاً على تعدين حقيقي.</p>
+<h3>المعاملات المالية</h3><p>تُخطط المنصة لدعم الشراء عبر FaucetPay، وقد تضاف محافظ أخرى لاحقاً. تُعرض أي رسوم قبل تأكيد العملية. لا يُعد إنشاء طلب الشراء أو إصدار رقم طلب إثباتاً على استلام الدفع.</p>
+<h3>الملكية الفكرية والحماية</h3><p>تُنسب حقوق العلامات التجارية والمحتوى والبرمجيات وقواعد البيانات إلى الشركة وفق حقوقها القانونية. تُحظر إعادة النسخ أو التوزيع أو الاستخدام غير المصرح به.</p>
+<h3>الخصوصية والأمان</h3><p>تستخدم بيانات الحساب لتشغيل الخدمات وحمايتها وفق سياسة الخصوصية التي ينبغي نشرها مستقلة. توصي الشركة بتحديث الجهاز وتجنب Root وVPN وأدوات العبث بالشبكة، مع مراعاة أن قرارات تقييد الحساب يجب أن تخضع للمراجعة.</p>
+<p class="note">المعلومات أعلاه مقدمة وفق البيانات التي زودت بها إدارة المشروع، ولا تمثل تحققاً مستقلاً من تسجيل الشركة أو ترخيصها أو شراكاتها.</p>
+</div></section>
+
+<!-- INFO -->
+
+<section id="page-info" class="page">
+
+  <h1 class="page-title">
+    ℹ️ معلومات AlatherCoins
+  </h1>
+
+  <div class="card">
+
+    <h3>
+      AlatherCoins v0.3.3
+    </h3>
+
+    <p class="note">
+      تطبيق تعليمي ومحاكاة محلية لفكرة التعدين
+      والمكافآت والمحافظ والمتاجر الرقمية.
+    </p>
+
+    <p class="note">
+      تم إضافة نظام ترقية الأجهزة إلى 10 مستويات،
+      ونظام Mini-Games مع Boost لمدة 72 ساعة.
+    </p>
+
+    <p class="note">
+      العملات القابلة للتعدين في هذه النسخة:
+      BTC / LTC / DOGE / ETH / TON / ALC.
+    </p>
+
+    <p class="note">
+      معدل المحاكاة:
+      0.000000412 وحدة لكل H/s في الساعة.
+    </p>
+
+    <p class="note">
+      لا يوجد في هذه النسخة تعدين حقيقي للعملات الرقمية،
+      ولا توجد تحويلات مالية أو عمليات سحب حقيقية.
+    </p>
+
+    <p class="note">
+      جميع الأرصدة والأرباح وHashpower والعمليات
+      هي بيانات تجريبية محفوظة محليًا على الجهاز.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+</div>
+
+
+<!-- SIDE MENU -->
+
+<div class="overlay"
+     id="menuOverlay"
+     onclick="closeMenu(event)">
+
+  <aside class="drawer">
+
+    <div class="drawer-head">
+
+      <strong>
+        AlatherCoins
+      </strong>
+
+      <button class="close-menu"
+              onclick="toggleMenu()">
+        ×
+      </button>
+
+    </div>
+
+    <button class="menu-item" onclick="menuPage('wallet')">💰 <span data-i18n="wallet">المحفظة</span></button>
+    <button class="menu-item" onclick="menuPage('store')">🛒 <span data-i18n="store">المتجر</span></button>
+    <button class="menu-item" onclick="menuPage('vouchers')">🎟️ <span data-i18n="vouchers">شحن القسائم</span></button>
+    <button class="menu-item" onclick="toggleLanguage()">🌐 <span data-i18n="language">English / العربية</span></button>
+    <button class="menu-item" onclick="menuPage('terms')">📜 <span data-i18n="terms">شروط الاستخدام والأحكام</span></button>
+    <button class="menu-item" onclick="menuPage('company')">🏢 <span data-i18n="company">عن شركة الأثير منير</span></button>
+
+    <button class="menu-item"
+            onclick="menuPage('home')">
+      🏠 الرئيسية
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('mining')">
+      ⛏️ التعدين
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('tasks')">
+      🎯 المهام والمكافآت
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('daily')">
+      🎁 المكافأة اليومية
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('faucet')">
+      🚰 Faucet
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('ptc')">
+      👁️ PTC
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('shortlinks')">
+      🔗 Shortlinks
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('games')">
+      🎮 Mini-Games
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('quests')">
+      📋 Quests
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('referrals')">
+      👥 الإحالات
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('leaderboard')">
+      🏆 المتصدرون
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('report')">
+      📊 التقرير
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('settings')">
+      ⚙️ إعدادات التجربة
+    </button>
+
+    <button class="menu-item"
+            onclick="menuPage('info')">
+      ℹ️ معلومات AlatherCoins
+    </button>
+
+  </aside>
+
+</div>
+
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom-nav">
+
+  <button id="nav-profile"
+          onclick="showPage('profile')">
+
+    <span class="bottom-icon">👤</span>
+    الملف الشخصي
+
+  </button>
+
+  <button id="nav-wallet"
+          onclick="showPage('wallet')">
+
+    <span class="bottom-icon">💰</span>
+    المحفظة
+
+  </button>
+
+  <button id="nav-store"
+          onclick="showPage('store')">
+
+    <span class="bottom-icon">🛒</span>
+    Store Miners
+
+  </button>
+
+  <button id="nav-control"
+          onclick="showPage('control')">
+
+    <span class="bottom-icon">🎛️</span>
+    لوحة التحكم
+
+  </button>
+
+</nav>
+
+
+<div class="toast"
+     id="toast"></div>
+
+
+<script>
+
+/* =========================================================
+   AlatherCoins v0.3.3
+   Local educational simulation only
+========================================================= */
+
+const KEY = "alc_demo_v033";
+const OLD_KEY = "alc_demo_v032";
+const OLDER_KEY = "alc_demo_v031";
+
+/*
+  المعدل الموحد للمحاكاة:
+  1 H/s = 0.000000412 وحدة / ساعة
+*/
+const HASH_RATE_PER_HOUR = 0.000000412;
+
+
+/* =========================================================
+   MINERS
+=========================================================
+
+   20 جهازًا.
+   السرعات الأساسية:
+   10 / 15 / 20 / ... / 100 H/s
+
+   سعر الشراء:
+   10 ALC لكل 1 H/s
+
+   كل جهاز:
+   10 مستويات.
+
+   زيادة كل ترقية:
+   20% من Base Hash.
+
+   مثال:
+   Base 35 H/s
+   Upgrade +7 H/s
+========================================================= */
+
+const miners = [
+
+  {id:1,  name:"Miner 01", baseHash:10},
+  {id:2,  name:"Miner 02", baseHash:15},
+  {id:3,  name:"Miner 03", baseHash:20},
+  {id:4,  name:"Miner 04", baseHash:25},
+  {id:5,  name:"Miner 05", baseHash:30},
+  {id:6,  name:"Miner 06", baseHash:35},
+  {id:7,  name:"Miner 07", baseHash:40},
+  {id:8,  name:"Miner 08", baseHash:45},
+  {id:9,  name:"Miner 09", baseHash:50},
+  {id:10, name:"Miner 10", baseHash:55},
+  {id:11, name:"Miner 11", baseHash:60},
+  {id:12, name:"Miner 12", baseHash:65},
+  {id:13, name:"Miner 13", baseHash:70},
+  {id:14, name:"Miner 14", baseHash:75},
+  {id:15, name:"Miner 15", baseHash:80},
+  {id:16, name:"Miner 16", baseHash:85},
+  {id:17, name:"Miner 17", baseHash:90},
+  {id:18, name:"Miner 18", baseHash:95},
+  {id:19, name:"Miner 19", baseHash:100},
+  {id:20, name:"Miner 20", baseHash:100}
+
+];
+
+const MAX_MINER_LEVEL = 10;
+const MINER_PRICE_PER_HASH = 10;
+
+
+/* =========================================================
+   CURRENCIES
+========================================================= */
+
+const currencies = {
+
+  BTC:{
+    symbol:"₿",
+    name:"Bitcoin"
+  },
+
+  LTC:{
+    symbol:"Ł",
+    name:"Litecoin"
+  },
+
+  DOGE:{
+    symbol:"🐶Ð",
+    name:"Dogecoin"
+  },
+
+  ETH:{
+    symbol:"♦",
+    name:"Ethereum"
+  },
+
+  TON:{
+    symbol:"💎",
+    name:"Toncoin"
+  },
+
+  ALC:{
+    symbol:"🐎",
+    name:"AlatherCoin"
+  }
+
+};
+
+
+/* =========================================================
+   PTC
+========================================================= */
+
+const ptcAds = [
+
+  {id:"01",title:"PTC #01",reward:10,duration:5},
+  {id:"02",title:"PTC #02",reward:15,duration:5},
+  {id:"03",title:"PTC #03",reward:20,duration:5},
+  {id:"04",title:"PTC #04",reward:25,duration:5},
+  {id:"05",title:"PTC #05",reward:30,duration:5},
+  {id:"06",title:"PTC #06",reward:35,duration:5},
+  {id:"07",title:"PTC #07",reward:40,duration:5},
+  {id:"08",title:"PTC #08",reward:45,duration:5},
+  {id:"09",title:"PTC #09",reward:50,duration:5},
+  {id:"10",title:"PTC #10",reward:55,duration:5},
+  {id:"11",title:"PTC #11",reward:60,duration:5},
+  {id:"12",title:"PTC #12",reward:70,duration:5},
+  {id:"13",title:"PTC #13",reward:80,duration:5},
+  {id:"14",title:"PTC #14",reward:90,duration:5},
+  {id:"15",title:"PTC #15",reward:100,duration:5}
+
+];
+
+
+/* =========================================================
+   SHORTLINKS
+========================================================= */
+
+const shortlinks = [
+
+  {id:"01",title:"Shortlink #01",reward:20,duration:5},
+  {id:"02",title:"Shortlink #02",reward:25,duration:5},
+  {id:"03",title:"Shortlink #03",reward:30,duration:5},
+  {id:"04",title:"Shortlink #04",reward:35,duration:5},
+  {id:"05",title:"Shortlink #05",reward:40,duration:5},
+  {id:"06",title:"Shortlink #06",reward:45,duration:5},
+  {id:"07",title:"Shortlink #07",reward:50,duration:5},
+  {id:"08",title:"Shortlink #08",reward:55,duration:5},
+  {id:"09",title:"Shortlink #09",reward:60,duration:5},
+  {id:"10",title:"Shortlink #10",reward:65,duration:5},
+  {id:"11",title:"Shortlink #11",reward:70,duration:5},
+  {id:"12",title:"Shortlink #12",reward:75,duration:5},
+  {id:"13",title:"Shortlink #13",reward:80,duration:5},
+  {id:"14",title:"Shortlink #14",reward:90,duration:5},
+  {id:"15",title:"Shortlink #15",reward:100,duration:5}
+
+];
+
+
+/* =========================================================
+   MINI GAMES
+========================================================= */
+
+const miniGames = [
+
+  {
+    id:"game1",
+    icon:"🎯",
+    name:"Target Click",
+    description:"لعبة إصابة الهدف التجريبية",
+    boost:15
+  },
+
+  {
+    id:"game2",
+    icon:"🧠",
+    name:"Memory Match",
+    description:"اختبار الذاكرة التجريبي",
+    boost:16
+  },
+
+  {
+    id:"game3",
+    icon:"🎲",
+    name:"Lucky Dice",
+    description:"رمي النرد التجريبي",
+    boost:18
+  },
+
+  {
+    id:"game4",
+    icon:"⚡",
+    name:"Reaction",
+    description:"اختبار سرعة الاستجابة",
+    boost:20
+  },
+
+  {
+    id:"game5",
+    icon:"🔢",
+    name:"Number Rush",
+    description:"تحدي الأرقام التجريبي",
+    boost:25
+  },
+
+  {
+    id:"game6",
+    icon:"🏆",
+    name:"Hash Challenge",
+    description:"تحدي قوة الهاش التجريبي",
+    boost:30
+  }
+
+];
+
+const GAME_BOOST_DURATION =
+  72 * 60 * 60 * 1000;
+
+
+/* =========================================================
+   TEMPORARY UI STATES
+========================================================= */
+
+const ptcViewing = {};
+const shortlinkViewing = {};
+
+
+/* =========================================================
+   DEFAULT STATE
+========================================================= */
+
+function createDefaultState(){
+
+  const levels = {};
+
+  for(const miner of miners){
+    levels[miner.id] = 1;
+  }
+
+  return {
+
+    username:"Alather User",
+
+    userId:
+      "ALC-" +
+      Math.random()
+      .toString(36)
+      .substring(2,10)
+      .toUpperCase(),
+
+    registrationDate:
+      new Date().toLocaleDateString("ar-SA"),
+
+    level:1,
+
+    day:1,
+
+    completedDays:[],
+
+    mining:false,
+
+    miningCurrency:"BTC",
+
+    miningStartedAt:null,
+
+    miningAccumulatedSeconds:0,
+
+    lastMiningTick:null,
+
+    energy:100,
+
+    balances:{
+      ALC:0,
+      BTC:0,
+      LTC:0,
+      DOGE:0,
+      ETH:0,
+      TON:0,
+    },
+
+    pending:{
+      ALC:0,
+    },
+
+    ownedMiners:[1],
+
+    minerLevels:levels,
+
+    earnedALC:0,
+
+    totalMining:0,
+
+    totalRewards:0,
+
+    totalPurchases:0,
+
+    totalUpgrades:0,
+
+    totalRevenue:0,
+
+    rewardPool:0,
+
+    rewardsDistributed:0,
+
+    referrals:0,
+
+    dailyRevenue:1000,
+
+    poolPct:20,
+
+    alcRate:1,
+
+    gameBoosts:{},
+
+    ledger:[],
+
+    claims:{},
+
+    questDays:0,
+
+    questClaimed:false,
+
+    demoCompleted:false
+
+  };
+
+}
+
+
+let state = loadState();
+
+
+/* =========================================================
+   STORAGE
+========================================================= */
+
+function loadState(){
+
+  try{
+
+    let raw =
+      localStorage.getItem(KEY);
+
+    let migrating = false;
+
+    if(!raw){
+
+      raw =
+        localStorage.getItem(OLD_KEY);
+
+      migrating = !!raw;
+
+    }
+
+    if(!raw){
+
+      raw =
+        localStorage.getItem(OLDER_KEY);
+
+      migrating = !!raw;
+
+    }
+
+    if(!raw){
+
+      return createDefaultState();
+
+    }
+
+    const saved =
+      JSON.parse(raw);
+
+    const base =
+      createDefaultState();
+
+    const merged =
+      deepMerge(base,saved);
+
+    /*
+      توافق مع الإصدارات السابقة.
+    */
+
+    if(
+      Array.isArray(
+        merged.ownedMiners
+      )
+    ){
+
+      for(
+        const id of merged.ownedMiners
+      ){
+
+        if(
+          !merged.minerLevels[id]
+        ){
+
+          merged.minerLevels[id] = 1;
+
+        }
+
+      }
+
+    }
+
+    /*
+      ترحيل claims القديمة.
+    */
+
+    const currentDay =
+      merged.day || 1;
+
+    if(!merged.claims){
+      merged.claims = {};
+    }
+
+    if(!merged.claims[currentDay]){
+      merged.claims[currentDay] = {};
+    }
+
+    if(
+      saved.claims &&
+      saved.claims[currentDay]
+    ){
+
+      if(
+        saved.claims[currentDay].ptc
+      ){
+
+        merged.claims[currentDay].ptc_01 =
+          true;
+
+      }
+
+      if(
+        saved.claims[currentDay].shortlink
+      ){
+
+        merged.claims[currentDay].shortlink_01 =
+          true;
+
+      }
+
+    }
+
+    if(migrating){
+
+      localStorage.setItem(
+        KEY,
+        JSON.stringify(merged)
+      );
+
+    }
+
+    return merged;
+
+  }catch(e){
+
+    console.error(e);
+
+    return createDefaultState();
+
+  }
+
+}
+
+
+function deepMerge(base,saved){
+
+  const result = {
+    ...base,
+    ...saved
+  };
+
+  result.balances = {
+    ...base.balances,
+    ...(saved.balances || {})
+  };
+
+  result.pending = {
+    ...base.pending,
+    ...(saved.pending || {})
+  };
+
+  result.minerLevels = {
+    ...base.minerLevels,
+    ...(saved.minerLevels || {})
+  };
+
+  result.gameBoosts = {
+    ...base.gameBoosts,
+    ...(saved.gameBoosts || {})
+  };
+
+  return result;
+
+}
+
+
+function save(){
+
+  localStorage.setItem(
+    KEY,
+    JSON.stringify(state)
+  );
+
+}
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function $(id){
+  return document.getElementById(id);
+}
+
+
+function formatNumber(value,decimals=8){
+
+  if(!Number.isFinite(Number(value))){
+    return "0";
+  }
+
+  return Number(value).toLocaleString(
+    "en-US",
+    {
+      maximumFractionDigits:decimals
+    }
+  );
+
+}
+
+
+function formatHash(value){
+
+  return formatNumber(value,0) +
+    " H/s";
+
+}
+
+
+function showToast(message){
+
+  const el = $("toast");
+
+  if(!el){
+    return;
+  }
+
+  el.textContent = message;
+
+  el.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer =
+    setTimeout(()=>{
+
+      el.classList.remove("show");
+
+    },2600);
+
+}
+
+
+function now(){
+  return Date.now();
+}
+
+
+/* =========================================================
+   MINER LEVEL HELPERS
+========================================================= */
+
+function getMinerLevel(id){
+
+  let level =
+    Number(
+      state.minerLevels[id]
+    );
+
+  if(
+    !Number.isFinite(level) ||
+    level<1
+  ){
+
+    level = 1;
+
+  }
+
+  return Math.min(
+    MAX_MINER_LEVEL,
+    Math.floor(level)
+  );
+
+}
+
+
+function getMinerUpgradeStep(miner){
+
+  return Math.max(
+    1,
+    Math.round(
+      miner.baseHash * 0.20
+    )
+  );
+
+}
+
+
+function getMinerHash(miner){
+
+  const level =
+    getMinerLevel(miner.id);
+
+  const step =
+    getMinerUpgradeStep(miner);
+
+  return miner.baseHash +
+    (
+      (level - 1) *
+      step
+    );
+
+}
+
+
+function getMinerUpgradeCost(miner){
+
+  const step =
+    getMinerUpgradeStep(miner);
+
+  return step *
+    MINER_PRICE_PER_HASH;
+
+}
+
+
+function getMinerPurchasePrice(miner){
+
+  return miner.baseHash *
+    MINER_PRICE_PER_HASH;
+
+}
+
+
+function getMinerHashpower(){
+
+  let total = 0;
+
+  for(
+    const id of state.ownedMiners
+  ){
+
+    const miner =
+      miners.find(
+        m=>m.id===Number(id)
+      );
+
+    if(miner){
+
+      total +=
+        getMinerHash(miner);
+
+    }
+
+  }
+
+  return total;
+
+}
+
+
+/* =========================================================
+   GAME BOOST HELPERS
+========================================================= */
+
+function getActiveGameBoosts(){
+
+  const active = [];
+
+  if(!state.gameBoosts){
+    state.gameBoosts = {};
+  }
+
+  for(const game of miniGames){
+
+    const boost =
+      state.gameBoosts[game.id];
+
+    if(
+      boost &&
+      Number(boost.expiresAt) > now()
+    ){
+
+      active.push({
+        ...game,
+        expiresAt:Number(
+          boost.expiresAt
+        )
+      });
+
+    }
+
+  }
+
+  return active;
+
+}
+
+
+function getGameBoost(){
+
+  return getActiveGameBoosts()
+    .reduce(
+      (sum,game)=>
+        sum +
+        Number(game.boost),
+      0
+    );
+
+}
+
+
+function formatRemaining(ms){
+
+  if(ms<=0){
+    return "انتهى";
+  }
+
+  let totalSeconds =
+    Math.floor(
+      ms / 1000
+    );
+
+  const hours =
+    Math.floor(
+      totalSeconds / 3600
+    );
+
+  totalSeconds %= 3600;
+
+  const minutes =
+    Math.floor(
+      totalSeconds / 60
+    );
+
+  const seconds =
+    totalSeconds % 60;
+
+  return (
+    String(hours).padStart(2,"0") +
+    ":" +
+    String(minutes).padStart(2,"0") +
+    ":" +
+    String(seconds).padStart(2,"0")
+  );
+
+}
+
+
+/* =========================================================
+   TOTAL HASHPOWER
+========================================================= */
+
+function getHashpower(){
+
+  return (
+    getMinerHashpower() +
+    getGameBoost()
+  );
+
+}
+
+
+/* =========================================================
+   MINING RATE
+========================================================= */
+
+function getHourlyMiningRate(){
+
+  const hash =
+    getHashpower();
+
+  const currency =
+    state.miningCurrency;
+
+  if(
+    !currencies[currency] ||
+    hash<=0
+  ){
+
+    return 0;
+
+  }
+
+  /*
+    المعدل المطلوب في المحاكاة:
+    1 H/s = 0.000000412 / ساعة
+  */
+
+  return hash *
+    HASH_RATE_PER_HOUR;
+
+}
+
+
+/* =========================================================
+   MINING ACCOUNTING
+========================================================= */
+
+function settleMining(){
+
+  if(
+    !state.mining ||
+    !state.miningStartedAt
+  ){
+
+    return 0;
+
+  }
+
+  const current =
+    now();
+
+  let elapsed =
+    Math.floor(
+      (
+        current -
+        state.miningStartedAt
+      ) / 1000
+    );
+
+  if(elapsed<=0){
+    return 0;
+  }
+
+  elapsed =
+    Math.min(
+      elapsed,
+      86400
+    );
+
+  const availableEnergy =
+    Math.max(
+      0,
+      Number(state.energy)
+    );
+
+  const maxSecondsByEnergy =
+    Math.floor(
+      availableEnergy *
+      86400 / 100
+    );
+
+  const usableSeconds =
+    Math.min(
+      elapsed,
+      maxSecondsByEnergy
+    );
+
+  if(usableSeconds<=0){
+
+    state.mining = false;
+
+    state.miningStartedAt =
+      null;
+
+    save();
+
+    return 0;
+
+  }
+
+  const hourlyRate =
+    getHourlyMiningRate();
+
+  const reward =
+    hourlyRate *
+    (
+      usableSeconds / 3600
+    );
+
+  const currency =
+    state.miningCurrency;
+
+  if(reward>0){
+
+    if(currency === "ALC"){
+
+      state.pending.ALC +=
+        reward;
+
+    }else{
+
+      state.balances[currency] =
+        Number(
+          state.balances[currency] || 0
+        ) +
+        reward;
+
+    }
+
+    state.totalMining +=
+      reward;
+
+    addLedger(
+      "⛏️ تعدين",
+      "+" +
+      formatNumber(
+        reward,
+        12
+      ) +
+      " " +
+      currency,
+      currency
+    );
+
+  }
+
+  const energyUsed =
+    usableSeconds / 864;
+
+  state.energy =
+    Math.max(
+      0,
+      Number(state.energy) -
+      energyUsed
+    );
+
+  state.miningStartedAt =
+    current;
+
+  if(
+    state.energy <= 0.0001
+  ){
+
+    state.energy = 0;
+
+    state.mining = false;
+
+    state.miningStartedAt =
+      null;
+
+    showToast(
+      "⚡ انتهت الطاقة وتم إيقاف التعدين"
+    );
+
+  }
+
+  save();
+
+  return reward;
+
+}
+
+
+/* =========================================================
+   START / STOP MINING
+========================================================= */
+
+function toggleMining(){
+
+  settleMining();
+
+  if(state.mining){
+
+    state.mining = false;
+
+    state.miningStartedAt =
+      null;
+
+    save();
+
+    showToast(
+      "⏹️ تم إيقاف التعدين"
+    );
+
+    render();
+
+    return;
+
+  }
+
+  if(getHashpower()<=0){
+
+    showToast(
+      "لا يوجد Hashpower"
+    );
+
+    return;
+
+  }
+
+  if(state.energy<=0){
+
+    showToast(
+      "الطاقة غير كافية"
+    );
+
+    return;
+
+  }
+
+  state.mining = true;
+
+  state.miningStartedAt =
+    now();
+
+  save();
+
+  showToast(
+    "⛏️ بدأ التعدين"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function getMiningSeconds(){
+
+  let seconds =
+    Number(
+      state.miningAccumulatedSeconds ||
+      0
+    );
+
+  if(
+    state.mining &&
+    state.miningStartedAt
+  ){
+
+    seconds +=
+      Math.floor(
+        (
+          now() -
+          state.miningStartedAt
+        ) / 1000
+      );
+
+  }
+
+  return Math.max(
+    0,
+    seconds
+  );
+
+}
+
+
+function formatTime(totalSeconds){
+
+  totalSeconds =
+    Math.max(
+      0,
+      Math.floor(totalSeconds)
+    );
+
+  const h =
+    Math.floor(
+      totalSeconds / 3600
+    );
+
+  const m =
+    Math.floor(
+      (
+        totalSeconds % 3600
+      ) / 60
+    );
+
+  const s =
+    totalSeconds % 60;
+
+  return String(h).padStart(2,"0") +
+    ":" +
+    String(m).padStart(2,"0") +
+    ":" +
+    String(s).padStart(2,"0");
+
+}
+
+
+function updateTimerOnly(){
+
+  const timer =
+    formatTime(
+      getMiningSeconds()
+    );
+
+  [
+    "homeTimer",
+    "miningTimer"
+  ].forEach(id=>{
+
+    const el = $(id);
+
+    if(el){
+      el.textContent = timer;
+    }
+
+  });
+
+}
+
+
+/* =========================================================
+   CURRENCY
+========================================================= */
+
+function changeMiningCurrency(currency){
+
+  settleMining();
+
+  if(!currencies[currency]){
+    return;
+  }
+
+  state.miningCurrency =
+    currency;
+
+  save();
+
+  showToast(
+    "تم اختيار " +
+    currencies[currency].name +
+    " (" +
+    currency +
+    ")"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   ENERGY
+========================================================= */
+
+function rechargeEnergy(){
+
+  settleMining();
+
+  state.energy =
+    Math.min(
+      100,
+      Number(state.energy) + 20
+    );
+
+  save();
+
+  showToast(
+    "⚡ تمت إضافة الطاقة"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   ALC REWARDS
+========================================================= */
+
+function addALCReward(
+  amount,
+  description
+){
+
+  amount =
+    Number(amount);
+
+  if(
+    !Number.isFinite(amount) ||
+    amount<=0
+  ){
+
+    return;
+
+  }
+
+  state.pending.ALC +=
+    amount;
+
+  state.earnedALC +=
+    amount;
+
+  state.totalRewards +=
+    amount;
+
+  addLedger(
+    description,
+    "+" +
+    formatNumber(
+      amount,
+      4
+    ) +
+    " ALC",
+    "ALC"
+  );
+
+  updateLevel();
+
+}
+
+
+function releasePending(){
+
+  const amount =
+    Number(
+      state.pending.ALC || 0
+    );
+
+  if(amount<=0){
+
+    showToast(
+      "لا توجد مكافآت معلقة"
+    );
+
+    return;
+
+  }
+
+  state.balances.ALC +=
+    amount;
+
+  state.pending.ALC = 0;
+
+  addLedger(
+    "💳 تسوية المكافآت",
+    "+" +
+    formatNumber(
+      amount,
+      4
+    ) +
+    " ALC",
+    "ALC"
+  );
+
+  save();
+
+  showToast(
+    "تمت إتاحة المكافآت في الرصيد"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   DAILY CLAIM SYSTEM
+========================================================= */
+
+function getDayClaims(){
+
+  if(!state.claims){
+    state.claims = {};
+  }
+
+  if(!state.claims[state.day]){
+    state.claims[state.day] = {};
+  }
+
+  return state.claims[state.day];
+
+}
+
+
+function alreadyClaimed(key){
+
+  return !!getDayClaims()[key];
+
+}
+
+
+function markClaimed(key){
+
+  getDayClaims()[key] =
+    true;
+
+  save();
+
+}
+
+
+/* =========================================================
+   DAILY
+========================================================= */
+
+function claimDaily(){
+
+  if(alreadyClaimed("daily")){
+
+    showToast(
+      "🎁 تم استلام المكافأة اليومية"
+    );
+
+    return;
+
+  }
+
+  addALCReward(
+    100,
+    "🎁 المكافأة اليومية"
+  );
+
+  markClaimed("daily");
+
+  showToast(
+    "🎁 حصلت على 100 ALC"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   FAUCET
+========================================================= */
+
+function claimFaucet(){
+
+  if(alreadyClaimed("faucet")){
+
+    showToast(
+      "🚰 تم استخدام Faucet اليوم"
+    );
+
+    return;
+
+  }
+
+  addALCReward(
+    50,
+    "🚰 Faucet"
+  );
+
+  markClaimed("faucet");
+
+  showToast(
+    "🚰 حصلت على 50 ALC"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   TASKS
+========================================================= */
+
+function claimTask(
+  taskId,
+  amount
+){
+
+  if(alreadyClaimed(taskId)){
+
+    showToast(
+      "تم إكمال هذه المهمة اليوم"
+    );
+
+    return;
+
+  }
+
+  addALCReward(
+    amount,
+    "🎯 " + taskId
+  );
+
+  markClaimed(taskId);
+
+  showToast(
+    "🎯 حصلت على " +
+    amount +
+    " ALC"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   REWARD HELPERS
+========================================================= */
+
+function getRewardClaimKey(
+  prefix,
+  id
+){
+
+  return prefix +
+    "_" +
+    id;
+
+}
+
+
+function getTodayRewardTotal(
+  list,
+  prefix
+){
+
+  let total = 0;
+
+  for(const item of list){
+
+    if(
+      alreadyClaimed(
+        getRewardClaimKey(
+          prefix,
+          item.id
+        )
+      )
+    ){
+
+      total +=
+        Number(item.reward);
+
+    }
+
+  }
+
+  return total;
+
+}
+
+
+function getRewardClaimedCount(
+  list,
+  prefix
+){
+
+  let count = 0;
+
+  for(const item of list){
+
+    if(
+      alreadyClaimed(
+        getRewardClaimKey(
+          prefix,
+          item.id
+        )
+      )
+    ){
+
+      count++;
+
+    }
+
+  }
+
+  return count;
+
+}
+
+
+/* =========================================================
+   PTC
+========================================================= */
+
+function startPTC(id){
+
+  const ad =
+    ptcAds.find(
+      item=>item.id===String(id)
+    );
+
+  if(!ad){
+    return;
+  }
+
+  const key =
+    getRewardClaimKey(
+      "ptc",
+      ad.id
+    );
+
+  if(alreadyClaimed(key)){
+
+    showToast(
+      "✓ تم استلام هذا الإعلان اليوم"
+    );
+
+    return;
+
+  }
+
+  if(ptcViewing[ad.id]){
+    return;
+  }
+
+  ptcViewing[ad.id] = {
+
+    remaining:ad.duration,
+
+    ready:false,
+
+    interval:null
+
+  };
+
+  showToast(
+    "👁️ بدأت مشاهدة " +
+    ad.title
+  );
+
+  ptcViewing[ad.id].interval =
+    setInterval(()=>{
+
+      const item =
+        ptcViewing[ad.id];
+
+      if(!item){
+        return;
+      }
+
+      item.remaining--;
+
+      if(item.remaining<=0){
+
+        clearInterval(
+          item.interval
+        );
+
+        item.interval = null;
+
+        item.remaining = 0;
+
+        item.ready = true;
+
+        showToast(
+          "🎁 أصبحت المكافأة جاهزة"
+        );
+
+      }
+
+      renderPTC();
+
+    },1000);
+
+  renderPTC();
+
+}
+
+
+function claimPTC(id){
+
+  const ad =
+    ptcAds.find(
+      item=>item.id===String(id)
+    );
+
+  if(!ad){
+    return;
+  }
+
+  const key =
+    getRewardClaimKey(
+      "ptc",
+      ad.id
+    );
+
+  if(alreadyClaimed(key)){
+
+    showToast(
+      "✓ تم الاستلام اليوم"
+    );
+
+    return;
+
+  }
+
+  const viewing =
+    ptcViewing[ad.id];
+
+  if(
+    !viewing ||
+    !viewing.ready
+  ){
+
+    showToast(
+      "⏳ أكمل المشاهدة أولًا"
+    );
+
+    return;
+
+  }
+
+  addALCReward(
+    ad.reward,
+    "👁️ " + ad.title
+  );
+
+  markClaimed(key);
+
+  clearInterval(
+    viewing.interval
+  );
+
+  delete ptcViewing[ad.id];
+
+  showToast(
+    "👁️ حصلت على " +
+    ad.reward +
+    " ALC"
+  );
+
+  render();
+
+}
+
+
+function renderPTC(){
+
+  const container =
+    $("ptcList");
+
+  if(!container){
+    return;
+  }
+
+  const claimed =
+    getRewardClaimedCount(
+      ptcAds,
+      "ptc"
+    );
+
+  const earned =
+    getTodayRewardTotal(
+      ptcAds,
+      "ptc"
+    );
+
+  const percent =
+    Math.round(
+      (
+        claimed /
+        ptcAds.length
+      ) * 100
+    );
+
+  $("ptcProgressText")
+    .textContent =
+    claimed +
+    " / " +
+    ptcAds.length;
+
+  $("ptcEarnedToday")
+    .textContent =
+    formatNumber(
+      earned,
+      0
+    ) +
+    " ALC";
+
+  $("ptcProgressPercent")
+    .textContent =
+    percent + "%";
+
+  $("ptcProgressBar")
+    .style.width =
+    percent + "%";
+
+  container.innerHTML = "";
+
+  for(const ad of ptcAds){
+
+    const key =
+      getRewardClaimKey(
+        "ptc",
+        ad.id
+      );
+
+    const isClaimed =
+      alreadyClaimed(key);
+
+    const viewing =
+      ptcViewing[ad.id];
+
+    const card =
+      document.createElement("div");
+
+    card.className =
+      "reward-card";
+
+    if(isClaimed){
+      card.classList.add("claimed");
+    }
+
+    if(viewing){
+
+      card.classList.add(
+        viewing.ready
+        ? "ready"
+        : "viewing"
+      );
+
+    }
+
+    let buttonText =
+      "👁️ مشاهدة";
+
+    let action =
+      `startPTC('${ad.id}')`;
+
+    let disabled = "";
+
+    if(isClaimed){
+
+      buttonText =
+        "✓ تم الاستلام";
+
+      disabled =
+        "disabled";
+
+      action = "";
+
+    }else if(
+      viewing &&
+      !viewing.ready
+    ){
+
+      buttonText =
+        "⏳ " +
+        viewing.remaining +
+        " ثوانٍ";
+
+      disabled =
+        "disabled";
+
+      action = "";
+
+    }else if(
+      viewing &&
+      viewing.ready
+    ){
+
+      buttonText =
+        "🎁 استلام " +
+        ad.reward +
+        " ALC";
+
+      action =
+        `claimPTC('${ad.id}')`;
+
+    }
+
+    card.innerHTML = `
+
+      <div class="reward-icon">
+        👁️
+      </div>
+
+      <div class="reward-info">
+
+        <div class="reward-name">
+          ${ad.title}
+        </div>
+
+        <div class="reward-description">
+          إعلان تجريبي محلي
+          <br>
+          مدة المشاهدة:
+          ${ad.duration} ثوانٍ
+        </div>
+
+        <div class="reward-amount">
+          🎁 ${ad.reward} ALC
+        </div>
+
+      </div>
+
+      <div class="reward-action">
+
+        <button
+          class="btn ${
+            isClaimed ? "" : "primary"
+          }"
+          ${disabled}
+          onclick="${action}">
+          ${buttonText}
+        </button>
+
+      </div>
+    `;
+
+    container.appendChild(card);
+
+  }
+
+}
+
+
+/* =========================================================
+   SHORTLINKS
+========================================================= */
+
+function startShortlink(id){
+
+  const link =
+    shortlinks.find(
+      item=>item.id===String(id)
+    );
+
+  if(!link){
+    return;
+  }
+
+  const key =
+    getRewardClaimKey(
+      "shortlink",
+      link.id
+    );
+
+  if(alreadyClaimed(key)){
+
+    showToast(
+      "✓ تم إكمال الرابط اليوم"
+    );
+
+    return;
+
+  }
+
+  if(shortlinkViewing[link.id]){
+    return;
+  }
+
+  shortlinkViewing[link.id] = {
+
+    remaining:link.duration,
+
+    ready:false,
+
+    interval:null
+
+  };
+
+  showToast(
+    "🔗 بدأت تجربة " +
+    link.title
+  );
+
+  shortlinkViewing[link.id].interval =
+    setInterval(()=>{
+
+      const item =
+        shortlinkViewing[link.id];
+
+      if(!item){
+        return;
+      }
+
+      item.remaining--;
+
+      if(item.remaining<=0){
+
+        clearInterval(
+          item.interval
+        );
+
+        item.interval = null;
+
+        item.remaining = 0;
+
+        item.ready = true;
+
+        showToast(
+          "🎁 أصبحت المكافأة جاهزة"
+        );
+
+      }
+
+      renderShortlinks();
+
+    },1000);
+
+  renderShortlinks();
+
+}
+
+
+function claimShortlink(id){
+
+  const link =
+    shortlinks.find(
+      item=>item.id===String(id)
+    );
+
+  if(!link){
+    return;
+  }
+
+  const key =
+    getRewardClaimKey(
+      "shortlink",
+      link.id
+    );
+
+  if(alreadyClaimed(key)){
+
+    showToast(
+      "✓ تم إكمال الرابط اليوم"
+    );
+
+    return;
+
+  }
+
+  const viewing =
+    shortlinkViewing[link.id];
+
+  if(
+    !viewing ||
+    !viewing.ready
+  ){
+
+    showToast(
+      "⏳ أكمل الرابط أولًا"
+    );
+
+    return;
+
+  }
+
+  addALCReward(
+    link.reward,
+    "🔗 " + link.title
+  );
+
+  markClaimed(key);
+
+  clearInterval(
+    viewing.interval
+  );
+
+  delete shortlinkViewing[link.id];
+
+  showToast(
+    "🔗 حصلت على " +
+    link.reward +
+    " ALC"
+  );
+
+  render();
+
+}
+
+
+function renderShortlinks(){
+
+  const container =
+    $("shortlinkList");
+
+  if(!container){
+    return;
+  }
+
+  const claimed =
+    getRewardClaimedCount(
+      shortlinks,
+      "shortlink"
+    );
+
+  const earned =
+    getTodayRewardTotal(
+      shortlinks,
+      "shortlink"
+    );
+
+  const percent =
+    Math.round(
+      (
+        claimed /
+        shortlinks.length
+      ) * 100
+    );
+
+  $("shortlinkProgressText")
+    .textContent =
+    claimed +
+    " / " +
+    shortlinks.length;
+
+  $("shortlinkEarnedToday")
+    .textContent =
+    formatNumber(
+      earned,
+      0
+    ) +
+    " ALC";
+
+  $("shortlinkProgressPercent")
+    .textContent =
+    percent + "%";
+
+  $("shortlinkProgressBar")
+    .style.width =
+    percent + "%";
+
+  container.innerHTML = "";
+
+  for(const link of shortlinks){
+
+    const key =
+      getRewardClaimKey(
+        "shortlink",
+        link.id
+      );
+
+    const isClaimed =
+      alreadyClaimed(key);
+
+    const viewing =
+      shortlinkViewing[link.id];
+
+    const card =
+      document.createElement("div");
+
+    card.className =
+      "reward-card";
+
+    if(isClaimed){
+      card.classList.add("claimed");
+    }
+
+    if(viewing){
+
+      card.classList.add(
+        viewing.ready
+        ? "ready"
+        : "viewing"
+      );
+
+    }
+
+    let buttonText =
+      "🔗 إكمال الرابط";
+
+    let action =
+      `startShortlink('${link.id}')`;
+
+    let disabled = "";
+
+    if(isClaimed){
+
+      buttonText =
+        "✓ تم الاستلام";
+
+      disabled =
+        "disabled";
+
+      action = "";
+
+    }else if(
+      viewing &&
+      !viewing.ready
+    ){
+
+      buttonText =
+        "⏳ " +
+        viewing.remaining +
+        " ثوانٍ";
+
+      disabled =
+        "disabled";
+
+      action = "";
+
+    }else if(
+      viewing &&
+      viewing.ready
+    ){
+
+      buttonText =
+        "🎁 استلام " +
+        link.reward +
+        " ALC";
+
+      action =
+        `claimShortlink('${link.id}')`;
+
+    }
+
+    card.innerHTML = `
+
+      <div class="reward-icon">
+        🔗
+      </div>
+
+      <div class="reward-info">
+
+        <div class="reward-name">
+          ${link.title}
+        </div>
+
+        <div class="reward-description">
+          رابط مختصر تجريبي محلي
+          <br>
+          مدة الإكمال:
+          ${link.duration} ثوانٍ
+        </div>
+
+        <div class="reward-amount">
+          🎁 ${link.reward} ALC
+        </div>
+
+      </div>
+
+      <div class="reward-action">
+
+        <button
+          class="btn ${
+            isClaimed ? "" : "primary"
+          }"
+          ${disabled}
+          onclick="${action}">
+          ${buttonText}
+        </button>
+
+      </div>
+    `;
+
+    container.appendChild(card);
+
+  }
+
+}
+
+
+/* =========================================================
+   MINI GAMES
+========================================================= */
+
+function playMiniGame(id){
+
+  const game =
+    miniGames.find(
+      item=>item.id===String(id)
+    );
+
+  if(!game){
+    return;
+  }
+
+  if(!state.gameBoosts){
+    state.gameBoosts = {};
+  }
+
+  const current =
+    state.gameBoosts[game.id];
+
+  if(
+    current &&
+    Number(current.expiresAt) > now()
+  ){
+
+    showToast(
+      "🎮 هذه اللعبة تمنح Boost نشطًا بالفعل"
+    );
+
+    return;
+
+  }
+
+  /*
+    لعبة تجريبية.
+    يتم تفعيل Boost بعد تشغيل اللعبة.
+  */
+
+  state.gameBoosts[game.id] = {
+
+    activatedAt:now(),
+
+    expiresAt:
+      now() +
+      GAME_BOOST_DURATION,
+
+    boost:game.boost
+
+  };
+
+  addLedger(
+    "🎮 Mini-Game " +
+    game.name,
+    "+" +
+    game.boost +
+    " H/s لمدة 72 ساعة",
+    "BOOST"
+  );
+
+  save();
+
+  showToast(
+    "🎮 حصلت على +" +
+    game.boost +
+    " H/s لمدة 72 ساعة"
+  );
+
+  render();
+
+}
+
+
+function renderGames(){
+
+  const container =
+    $("gameList");
+
+  if(!container){
+    return;
+  }
+
+  const active =
+    getActiveGameBoosts();
+
+  const totalBoost =
+    active.reduce(
+      (sum,g)=>
+        sum +
+        Number(g.boost),
+      0
+    );
+
+  $("gamesTotalBoost")
+    .textContent =
+    "+" +
+    formatNumber(
+      totalBoost,
+      0
+    ) +
+    " H/s";
+
+  $("gamesActiveCount")
+    .textContent =
+    active.length +
+    " / " +
+    miniGames.length;
+
+  container.innerHTML = "";
+
+  for(const game of miniGames){
+
+    const boost =
+      state.gameBoosts &&
+      state.gameBoosts[game.id];
+
+    const activeBoost =
+      boost &&
+      Number(boost.expiresAt) > now();
+
+    const remaining =
+      activeBoost
+      ? Number(boost.expiresAt) - now()
+      : 0;
+
+    const card =
+      document.createElement("div");
+
+    card.className =
+      "game-card";
+
+    if(activeBoost){
+      card.classList.add("active");
+    }
+
+    card.innerHTML = `
+
+      <div class="game-head">
+
+        <div class="game-icon">
+          ${game.icon}
+        </div>
+
+        <div class="game-info">
+
+          <div class="game-name">
+            ${game.name}
+          </div>
+
+          <div class="game-description">
+            ${game.description}
+          </div>
+
+          <div class="game-boost">
+            ⚡ Boost +${game.boost} H/s
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="game-status">
+
+        ${
+          activeBoost
+          ? `
+            🟢 Boost نشط —
+            <span class="game-countdown">
+              ${formatRemaining(remaining)}
+            </span>
+          `
+          : `
+            🔴 غير نشط —
+            المدة عند اللعب: 72 ساعة
+          `
+        }
+
+      </div>
+
+      <button
+        class="btn ${
+          activeBoost
+          ? ""
+          : "purple"
+        }"
+        ${
+          activeBoost
+          ? "disabled"
+          : ""
+        }
+        onclick="playMiniGame('${game.id}')">
+
+        ${
+          activeBoost
+          ? "✓ Boost نشط"
+          : "🎮 تشغيل اللعبة"
+        }
+
+      </button>
+
+    `;
+
+    container.appendChild(card);
+
+  }
+
+}
+
+
+/* =========================================================
+   QUEST
+========================================================= */
+
+function claimQuest(){
+
+  if(state.questDays < 7){
+
+    showToast(
+      "أكمل 7 أيام أولًا"
+    );
+
+    return;
+
+  }
+
+  if(state.questClaimed){
+
+    showToast(
+      "تم استلام المكافأة"
+    );
+
+    return;
+
+  }
+
+  addALCReward(
+    200,
+    "📋 Quest"
+  );
+
+  state.questClaimed = true;
+
+  save();
+
+  showToast(
+    "📋 حصلت على 200 ALC"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   REFERRALS
+========================================================= */
+
+function demoReferral(){
+
+  if(alreadyClaimed("referral")){
+
+    showToast(
+      "يمكن إضافة إحالة واحدة في اليوم"
+    );
+
+    return;
+
+  }
+
+  state.referrals++;
+
+  addALCReward(
+    150,
+    "👥 إحالة تجريبية"
+  );
+
+  markClaimed("referral");
+
+  showToast(
+    "👥 تمت إضافة إحالة تجريبية"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   STORE - BUY MINER
+========================================================= */
+
+function buyMiner(id){
+
+  const miner =
+    miners.find(
+      m=>m.id===Number(id)
+    );
+
+  if(!miner){
+    return;
+  }
+
+  if(
+    state.ownedMiners
+      .includes(miner.id)
+  ){
+
+    showToast(
+      "هذا الجهاز موجود لديك ويمكن ترقيته"
+    );
+
+    return;
+
+  }
+
+  const price =
+    getMinerPurchasePrice(
+      miner
+    );
+
+  const balance =
+    Number(
+      state.balances.ALC || 0
+    );
+
+  if(balance < price){
+
+    showToast(
+      "رصيد ALC المتاح غير كافٍ"
+    );
+
+    return;
+
+  }
+
+  state.balances.ALC -=
+    price;
+
+  state.ownedMiners.push(
+    miner.id
+  );
+
+  state.minerLevels[miner.id] =
+    1;
+
+  state.totalPurchases++;
+
+  addLedger(
+    "🛒 شراء " +
+    miner.name,
+    "-" +
+    formatNumber(
+      price,
+      0
+    ) +
+    " ALC",
+    "ALC"
+  );
+
+  save();
+
+  showToast(
+    "🛒 تم شراء " +
+    miner.name +
+    " — " +
+    miner.baseHash +
+    " H/s"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   STORE - UPGRADE MINER
+========================================================= */
+
+function upgradeMiner(id){
+
+  const miner =
+    miners.find(
+      m=>m.id===Number(id)
+    );
+
+  if(!miner){
+    return;
+  }
+
+  if(
+    !state.ownedMiners
+      .includes(miner.id)
+  ){
+
+    showToast(
+      "يجب شراء الجهاز أولًا"
+    );
+
+    return;
+
+  }
+
+  const level =
+    getMinerLevel(
+      miner.id
+    );
+
+  if(
+    level >=
+    MAX_MINER_LEVEL
+  ){
+
+    showToast(
+      "🏆 الجهاز وصل إلى المستوى الأقصى"
+    );
+
+    return;
+
+  }
+
+  const step =
+    getMinerUpgradeStep(
+      miner
+    );
+
+  const cost =
+    getMinerUpgradeCost(
+      miner
+    );
+
+  const balance =
+    Number(
+      state.balances.ALC || 0
+    );
+
+  if(balance < cost){
+
+    showToast(
+      "رصيد ALC غير كافٍ للترقية"
+    );
+
+    return;
+
+  }
+
+  state.balances.ALC -=
+    cost;
+
+  state.minerLevels[miner.id] =
+    level + 1;
+
+  state.totalUpgrades++;
+
+  addLedger(
+    "⬆️ ترقية " +
+    miner.name,
+    "-" +
+    formatNumber(
+      cost,
+      0
+    ) +
+    " ALC / +" +
+    step +
+    " H/s",
+    "ALC"
+  );
+
+  save();
+
+  showToast(
+    "⬆️ تمت ترقية " +
+    miner.name +
+    " إلى Level " +
+    (level + 1)
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   BUILD MINER LIST
+========================================================= */
+
+function buildMinerList(){
+
+  const container =
+    $("minerList");
+
+  if(!container){
+    return;
+  }
+
+  container.innerHTML = "";
+
+  for(const miner of miners){
+
+    const owned =
+      state.ownedMiners
+        .includes(miner.id);
+
+    const level =
+      getMinerLevel(
+        miner.id
+      );
+
+    const currentHash =
+      owned
+      ? getMinerHash(miner)
+      : miner.baseHash;
+
+    const step =
+      getMinerUpgradeStep(
+        miner
+      );
+
+    const upgradeCost =
+      getMinerUpgradeCost(
+        miner
+      );
+
+    const purchasePrice =
+      getMinerPurchasePrice(
+        miner
+      );
+
+    const maxed =
+      owned &&
+      level >= MAX_MINER_LEVEL;
+
+    const imageName =
+      "miner_" +
+      String(miner.id)
+        .padStart(2,"0") +
+      ".png";
+
+    const card =
+      document.createElement("div");
+
+    card.className =
+      "miner-card";
+
+    if(maxed){
+      card.classList.add("maxed");
+    }
+
+    card.innerHTML = `
+
+      <img
+        class="miner-image"
+        src="${imageName}"
+        alt="${miner.name}"
+        onerror="
+          this.src='miner_rig.png';
+          this.onerror=null;
+        "
+      >
+
+      <div class="miner-info">
+
+        <div class="miner-name">
+          ${miner.name}
+        </div>
+
+        <div class="miner-meta">
+
+          Base:
+          <strong>
+            ${miner.baseHash} H/s
+          </strong>
+
+          <br>
+
+          Output:
+          <strong class="cyan">
+            ${currentHash} H/s
+          </strong>
+
+          <br>
+
+          Upgrade:
+          <strong class="green">
+            +${step} H/s
+          </strong>
+
+        </div>
+
+        ${
+          owned
+          ? `
+            <div class="miner-level">
+              Level ${level}/${MAX_MINER_LEVEL}
+            </div>
+          `
+          : `
+            <div class="miner-level">
+              Base Level 1/${MAX_MINER_LEVEL}
+            </div>
+          `
+        }
+
+        ${
+          owned
+          ? maxed
+            ? `
+              <div class="miner-owned">
+                🏆 MAX — أقصى مستوى
+              </div>
+            `
+            : `
+              <div class="miner-price">
+                ⬆️ الترقية:
+                ${formatNumber(
+                  upgradeCost,
+                  0
+                )} ALC
+              </div>
+
+              <div class="miner-owned">
+                ✓ مملوك
+              </div>
+            `
+          : `
+            <div class="miner-price">
+              💰 السعر:
+              ${formatNumber(
+                purchasePrice,
+                0
+              )} ALC
+            </div>
+          `
+        }
+
+      </div>
+
+      <div class="miner-buy">
+
+        ${
+          owned
+          ? maxed
+            ? `
+              <button
+                class="btn"
+                disabled>
+                MAX
+              </button>
+            `
+            : `
+              <button
+                class="btn green"
+                onclick="upgradeMiner(${miner.id})">
+                ⬆️ ترقية
+              </button>
+            `
+          : `
+            <button
+              class="btn primary"
+              onclick="buyMiner(${miner.id})">
+              🛒 شراء
+            </button>
+          `
+        }
+
+      </div>
+
+    `;
+
+    container.appendChild(card);
+
+  }
+
+}
+
+
+/* =========================================================
+   LEDGER
+========================================================= */
+
+function addLedger(
+  description,
+  amount,
+  currency
+){
+
+  if(!Array.isArray(state.ledger)){
+    state.ledger = [];
+  }
+
+  state.ledger.unshift({
+
+    description,
+    amount,
+    currency,
+
+    time:
+      new Date()
+      .toLocaleString("ar-SA")
+
+  });
+
+  if(state.ledger.length > 100){
+    state.ledger.length = 100;
+  }
+
+}
+
+
+function renderLedger(){
+
+  const container =
+    $("walletLedger");
+
+  if(!container){
+    return;
+  }
+
+  if(!state.ledger.length){
+
+    container.innerHTML =
+      `
+        <div class="empty">
+          لا توجد عمليات بعد
+        </div>
+      `;
+
+    return;
+
+  }
+
+  container.innerHTML =
+    state.ledger
+      .slice(0,30)
+      .map(item=>`
+
+        <div class="ledger-row">
+
+          <div class="ledger-desc">
+
+            <strong>
+              ${item.description}
+            </strong>
+
+            <div class="ledger-time">
+              ${item.time}
+            </div>
+
+          </div>
+
+          <strong class="${
+            String(item.amount)
+              .startsWith("-")
+            ? "red"
+            : "green"
+          }">
+
+            ${item.amount}
+
+          </strong>
+
+        </div>
+
+      `)
+      .join("");
+
+}
+
+
+/* =========================================================
+   LEVEL
+========================================================= */
+
+function updateLevel(){
+
+  state.level =
+    Math.max(
+      1,
+      Math.min(
+        100,
+        1 +
+        Math.floor(
+          state.earnedALC / 1000
+        )
+      )
+    );
+
+}
+
+
+/* =========================================================
+   CLEAR REWARD TIMERS
+========================================================= */
+
+function clearRewardTimers(){
+
+  for(const id in ptcViewing){
+
+    if(
+      ptcViewing[id] &&
+      ptcViewing[id].interval
+    ){
+
+      clearInterval(
+        ptcViewing[id].interval
+      );
+
+    }
+
+    delete ptcViewing[id];
+
+  }
+
+  for(const id in shortlinkViewing){
+
+    if(
+      shortlinkViewing[id] &&
+      shortlinkViewing[id].interval
+    ){
+
+      clearInterval(
+        shortlinkViewing[id].interval
+      );
+
+    }
+
+    delete shortlinkViewing[id];
+
+  }
+
+}
+
+
+/* =========================================================
+   DAY SYSTEM
+========================================================= */
+
+function advanceDay(){
+
+  settleMining();
+
+  if(state.demoCompleted){
+
+    showToast(
+      "🏁 اكتملت الأيام الثلاثون"
+    );
+
+    return;
+
+  }
+
+  if(
+    !state.completedDays
+      .includes(state.day)
+  ){
+
+    state.completedDays.push(
+      state.day
+    );
+
+  }
+
+  const simulatedRevenue =
+    Number(
+      state.dailyRevenue || 0
+    );
+
+  const pool =
+    simulatedRevenue *
+    (
+      Number(
+        state.poolPct || 0
+      ) / 100
+    );
+
+  state.totalRevenue +=
+    simulatedRevenue;
+
+  state.rewardPool +=
+    pool;
+
+  state.rewardsDistributed +=
+    pool;
+
+  if(state.questDays < 7){
+    state.questDays++;
+  }
+
+  /*
+    تسوية Pending ALC.
+  */
+
+  if(
+    Number(state.pending.ALC || 0) > 0
+  ){
+
+    const amount =
+      state.pending.ALC;
+
+    state.balances.ALC +=
+      amount;
+
+    state.pending.ALC = 0;
+
+    addLedger(
+      "💳 تسوية نهاية اليوم",
+      "+" +
+      formatNumber(
+        amount,
+        4
+      ) +
+      " ALC",
+      "ALC"
+    );
+
+  }
+
+  state.energy =
+    Math.min(
+      100,
+      Number(state.energy) + 20
+    );
+
+  /*
+    تنظيف مؤقتات PTC/Shortlinks.
+  */
+
+  clearRewardTimers();
+
+  if(state.day >= 30){
+
+    state.day = 30;
+
+    state.demoCompleted = true;
+
+    showToast(
+      "🏁 اكتملت الأيام الثلاثون"
+    );
+
+  }else{
+
+    state.day++;
+
+    showToast(
+      "⏭️ انتقلت إلى اليوم " +
+      state.day
+    );
+
+  }
+
+  save();
+
+  render();
+
+}
+
+
+/* =========================================================
+   WITHDRAWAL DEMO
+========================================================= */
+
+function requestWithdrawal(){
+
+  settleMining();
+
+  const currency =
+    $("withdrawCurrency").value;
+
+  const amount =
+    Number(
+      $("withdrawAmount").value
+    );
+
+  if(
+    !Number.isFinite(amount) ||
+    amount<=0
+  ){
+
+    showToast(
+      "أدخل مبلغًا صحيحًا"
+    );
+
+    return;
+
+  }
+
+  const balance =
+    Number(
+      state.balances[currency] || 0
+    );
+
+  if(amount > balance){
+
+    showToast(
+      "الرصيد المتاح غير كافٍ"
+    );
+
+    return;
+
+  }
+
+  state.balances[currency] -=
+    amount;
+
+  addLedger(
+    "💸 سحب تجريبي",
+    "-" +
+    formatNumber(
+      amount,
+      12
+    ) +
+    " " +
+    currency,
+    currency
+  );
+
+  $("withdrawAmount").value = "";
+
+  save();
+
+  showToast(
+    "تم تسجيل طلب السحب التجريبي"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+function saveSettings(){
+
+  const username =
+    $("settingsUsername")
+      .value
+      .trim();
+
+  const dailyRevenue =
+    Number(
+      $("settingsDailyRevenue")
+        .value
+    );
+
+  const poolPct =
+    Number(
+      $("settingsPoolPct")
+        .value
+    );
+
+  if(username){
+    state.username = username;
+  }
+
+  if(
+    Number.isFinite(
+      dailyRevenue
+    ) &&
+    dailyRevenue >= 0
+  ){
+
+    state.dailyRevenue =
+      dailyRevenue;
+
+  }
+
+  if(Number.isFinite(poolPct)){
+
+    state.poolPct =
+      Math.max(
+        0,
+        Math.min(
+          100,
+          poolPct
+        )
+      );
+
+  }
+
+  save();
+
+  showToast(
+    "💾 تم حفظ الإعدادات"
+  );
+
+  render();
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+function resetDemo(){
+
+  const ok =
+    confirm(
+      "هل تريد إعادة ضبط التجربة بالكامل؟\n" +
+      "سيتم حذف جميع الأرصدة والأجهزة والترقيات وBoost."
+    );
+
+  if(!ok){
+    return;
+  }
+
+  clearRewardTimers();
+
+  localStorage.removeItem(
+    OLD_KEY
+  );
+
+  localStorage.removeItem(
+    OLDER_KEY
+  );
+
+  state =
+    createDefaultState();
+
+  save();
+
+  showToast(
+    "♻️ تمت إعادة ضبط التجربة"
+  );
+
+  showPage("home");
+
+}
+
+
+/* =========================================================
+   REPORT
+========================================================= */
+
+function renderReport(){
+
+  $("reportEarned")
+    .textContent =
+    formatNumber(
+      state.earnedALC,
+      4
+    );
+
+  $("reportMining")
+    .textContent =
+    formatNumber(
+      state.totalMining,
+      12
+    );
+
+  $("reportRewards")
+    .textContent =
+    formatNumber(
+      state.totalRewards,
+      4
+    );
+
+  $("reportPurchases")
+    .textContent =
+    formatNumber(
+      state.totalPurchases,
+      0
+    );
+
+  const container =
+    $("reportDays");
+
+  container.innerHTML = "";
+
+  for(let i=1;i<=30;i++){
+
+    const el =
+      document.createElement("div");
+
+    el.className = "day";
+
+    if(
+      state.completedDays
+        .includes(i)
+    ){
+
+      el.classList.add("done");
+
+    }
+
+    if(
+      state.day === i &&
+      !state.demoCompleted
+    ){
+
+      el.classList.add("current");
+
+    }
+
+    el.textContent =
+      "يوم " + i;
+
+    container.appendChild(el);
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDER
+========================================================= */
+
+function render(){
+
+  settleMining();
+
+  updateLevel();
+
+  const minerHash =
+    getMinerHashpower();
+
+  const gameBoost =
+    getGameBoost();
+
+  const hash =
+    minerHash +
+    gameBoost;
+
+  const hourly =
+    getHourlyMiningRate();
+
+  const currency =
+    state.miningCurrency;
+
+  const timer =
+    formatTime(
+      getMiningSeconds()
+    );
+
+
+  /* HOME */
+
+  $("homeTimer")
+    .textContent =
+    timer;
+
+  $("homeMiningStatus")
+    .textContent =
+    state.mining
+    ? "🟢 التعدين يعمل"
+    : "🔴 التعدين متوقف";
+
+  $("homeMiningRate")
+    .textContent =
+    state.mining
+    ? formatNumber(
+        hourly,
+        12
+      ) +
+      " " +
+      currency +
+      " / ساعة"
+    : "التعدين متوقف";
+
+  $("homeMiningButton")
+    .textContent =
+    state.mining
+    ? "⏹️ إيقاف التعدين"
+    : "⛏️ تشغيل التعدين";
+
+  $("homeALC")
+    .textContent =
+    formatNumber(
+      state.balances.ALC,
+      4
+    );
+
+  $("homePending")
+    .textContent =
+    formatNumber(
+      state.pending.ALC,
+      4
+    );
+
+  $("homeHash")
+    .textContent =
+    formatHash(hash);
+
+  $("homeBoost")
+    .textContent =
+    "+" +
+    formatNumber(
+      gameBoost,
+      0
+    ) +
+    " H/s";
+
+  $("homeCurrency")
+    .textContent =
+    currency;
+
+  $("homeDay")
+    .textContent =
+    state.day +
+    " / 30";
+
+  $("homeEnergy")
+    .textContent =
+    formatNumber(
+      state.energy,
+      1
+    );
+
+  $("homeEnergyBar")
+    .style.width =
+    Math.max(
+      0,
+      Math.min(
+        100,
+        state.energy
+      )
+    ) +
+    "%";
+
+
+  /* PROFILE */
+
+  $("profileUsername")
+    .textContent =
+    state.username;
+
+  $("profileId")
+    .textContent =
+    state.userId;
+
+  $("profileLevel")
+    .textContent =
+    "Level " +
+    state.level;
+
+  $("profileDate")
+    .textContent =
+    state.registrationDate;
+
+  $("profileEarned")
+    .textContent =
+    formatNumber(
+      state.earnedALC,
+      4
+    );
+
+  $("profileMiners")
+    .textContent =
+    state.ownedMiners.length;
+
+  $("profileHash")
+    .textContent =
+    formatHash(
+      hash
+    );
+
+  $("profileBoost")
+    .textContent =
+    "+" +
+    formatNumber(
+      gameBoost,
+      0
+    ) +
+    " H/s";
+
+  $("profileReferrals")
+    .textContent =
+    state.referrals;
+
+  $("profileDays")
+    .textContent =
+    state.completedDays.length +
+    " / 30";
+
+
+  /* WALLET */
+
+  $("walletALC")
+    .textContent =
+    formatNumber(
+      state.balances.ALC,
+      4
+    );
+
+  $("walletBTC")
+    .textContent =
+    formatNumber(
+      state.balances.BTC,
+      12
+    );
+
+  $("walletLTC")
+    .textContent =
+    formatNumber(
+      state.balances.LTC,
+      12
+    );
+
+  $("walletDOGE")
+    .textContent =
+    formatNumber(
+      state.balances.DOGE,
+      12
+    );
+
+  $("walletETH")
+    .textContent =
+    formatNumber(
+      state.balances.ETH,
+      12
+    );
+
+  $("walletTON")
+    .textContent =
+    formatNumber(
+      state.balances.TON,
+      12
+    );
+
+  $("walletPending")
+    .textContent =
+    formatNumber(
+      state.pending.ALC,
+      4
+    );
+
+  renderLedger();
+
+
+  /* STORE */
+
+  $("storeBalance")
+    .textContent =
+    formatNumber(
+      state.balances.ALC,
+      4
+    ) +
+    " ALC";
+
+  $("storeMinerHash")
+    .textContent =
+    formatHash(
+      minerHash
+    );
+
+  $("storeBoost")
+    .textContent =
+    "+" +
+    formatNumber(
+      gameBoost,
+      0
+    ) +
+    " H/s";
+
+  $("storeHash")
+    .textContent =
+    formatHash(
+      hash
+    );
+
+  buildMinerList();
+
+
+  /* CONTROL */
+
+  $("controlMiningStatus")
+    .textContent =
+    state.mining
+    ? "🟢 يعمل"
+    : "🔴 متوقف";
+
+  $("controlMinerHash")
+    .textContent =
+    formatHash(
+      minerHash
+    );
+
+  $("controlBoost")
+    .textContent =
+    "+" +
+    formatNumber(
+      gameBoost,
+      0
+    ) +
+    " H/s";
+
+  $("controlHash")
+    .textContent =
+    formatHash(
+      hash
+    );
+
+  $("controlEnergy")
+    .textContent =
+    formatNumber(
+      state.energy,
+      1
+    ) +
+    "%";
+
+  $("controlEnergyText")
+    .textContent =
+    formatNumber(
+      state.energy,
+      1
+    );
+
+  $("controlEnergyBar")
+    .style.width =
+    Math.max(
+      0,
+      Math.min(
+        100,
+        state.energy
+      )
+    ) +
+    "%";
+
+  $("controlDay")
+    .textContent =
+    state.day +
+    " / 30";
+
+  $("controlCompletedDays")
+    .textContent =
+    state.completedDays.length;
+
+  $("controlRevenue")
+    .textContent =
+    formatNumber(
+      state.totalRevenue,
+      2
+    );
+
+  $("controlPool")
+    .textContent =
+    formatNumber(
+      state.rewardPool,
+      2
+    );
+
+  $("controlRewards")
+    .textContent =
+    formatNumber(
+      state.rewardsDistributed,
+      2
+    );
+
+  $("controlProfit")
+    .textContent =
+    formatNumber(
+      state.totalRevenue -
+      state.rewardPool,
+      2
+    );
+
+  $("controlMiningButton")
+    .textContent =
+    state.mining
+    ? "⏹️ إيقاف التعدين"
+    : "⛏️ تشغيل التعدين";
+
+
+  /* CURRENCY */
+
+  $("selectedCurrency")
+    .textContent =
+    currency;
+
+  document
+    .querySelectorAll(
+      ".currency-option"
+    )
+    .forEach(btn=>{
+
+      btn.classList.toggle(
+        "selected",
+        btn.dataset.currency ===
+        currency
+      );
+
+    });
+
+
+  /* MINING */
+
+  $("miningStatus")
+    .textContent =
+    state.mining
+    ? "🟢 التعدين يعمل"
+    : "🔴 التعدين متوقف";
+
+  $("miningTimer")
+    .textContent =
+    timer;
+
+  $("miningCurrency")
+    .textContent =
+    currency;
+
+  $("miningHash")
+    .textContent =
+    formatHash(hash);
+
+  $("miningBoost")
+    .textContent =
+    "+" +
+    formatNumber(
+      gameBoost,
+      0
+    ) +
+    " H/s";
+
+  $("miningEnergy")
+    .textContent =
+    formatNumber(
+      state.energy,
+      1
+    ) +
+    "%";
+
+  $("miningRate")
+    .textContent =
+    state.mining
+    ? formatNumber(
+        hourly,
+        12
+      ) +
+      " " +
+      currency +
+      " / ساعة"
+    : "0";
+
+  $("miningReward")
+    .textContent =
+    formatNumber(
+      hourly,
+      12
+    ) +
+    " " +
+    currency +
+    " / ساعة";
+
+  $("miningButton")
+    .textContent =
+    state.mining
+    ? "⏹️ إيقاف التعدين"
+    : "⛏️ تشغيل التعدين";
+
+
+  /* DAILY */
+
+  $("dailyDay")
+    .textContent =
+    state.day;
+
+  $("dailyButton")
+    .disabled =
+    alreadyClaimed("daily");
+
+  $("dailyButton")
+    .textContent =
+    alreadyClaimed("daily")
+    ? "✓ تم الاستلام اليوم"
+    : "🎁 استلام 100 ALC";
+
+
+  /* FAUCET */
+
+  $("faucetButton")
+    .disabled =
+    alreadyClaimed("faucet");
+
+  $("faucetButton")
+    .textContent =
+    alreadyClaimed("faucet")
+    ? "✓ تم استخدام Faucet"
+    : "استلام 50 ALC";
+
+
+  /* PTC */
+
+  renderPTC();
+
+
+  /* SHORTLINKS */
+
+  renderShortlinks();
+
+
+  /* GAMES */
+
+  renderGames();
+
+
+  /* QUEST */
+
+  const questPercent =
+    Math.min(
+      100,
+      (
+        state.questDays /
+        7
+      ) * 100
+    );
+
+  $("questProgress")
+    .style.width =
+    questPercent + "%";
+
+  $("questCount")
+    .textContent =
+    state.questDays;
+
+
+  /* REFERRALS */
+
+  $("referralCode")
+    .textContent =
+    state.userId;
+
+  $("referralCount")
+    .textContent =
+    state.referrals;
+
+
+  /* LEADERBOARD */
+
+  $("leaderboardUser")
+    .textContent =
+    formatNumber(
+      state.earnedALC,
+      4
+    ) +
+    " ALC";
+
+
+  /* SETTINGS */
+
+  $("settingsUsername")
+    .value =
+    state.username;
+
+  $("settingsDailyRevenue")
+    .value =
+    state.dailyRevenue;
+
+  $("settingsPoolPct")
+    .value =
+    state.poolPct;
+
+
+  /* REPORT */
+
+  renderReport();
+
+
+  /* ADVANCE */
+
+  $("advanceDayButton")
+    .disabled =
+    state.demoCompleted;
+
+
+  save();
+
+}
+
+
+/* =========================================================
+   LANGUAGE, VOUCHERS
+========================================================= */
+const ALC_I18N={
+ ar:{wallet:'المحفظة',store:'المتجر',vouchers:'شحن القسائم',language:'English / العربية',terms:'شروط الاستخدام والأحكام',company:'عن شركة الأثير منير',voucherTitle:'🎟️ متجر قسائم AlatherCoin',voucherIntro:'اشترِ قسيمة رقمية ثم استخدم رمزها والرقم السري لشحن رصيد ALC.',voucherRate:'سعر التحويل المعتمد في المتجر',voucherPending:'طلبات الشراء تنشأ بحالة انتظار الدفع. لا تصدر القسيمة ولا يضاف الرصيد إلا بعد تأكيد الدفع.',buyVoucher:'شراء قسيمة',priceUSD:'قيمة القسيمة بالدولار',createOrder:'إنشاء طلب شراء',redeemVoucher:'شحن قسيمة',voucherCode:'رمز القسيمة',voucherPin:'الرقم السري (4–6 أرقام)',redeemButton:'شحن الرصيد',voucherDetails:'تفاصيل القسيمة بعد الإصدار',voucherFields:'رقم الطلب، تاريخ الإصدار، رصيد ALC، تكلفة الشراء، رمز القسيمة، والرقم السري. احتفظ بالرمز والرقم السري ولا تشاركهما.'},
+ en:{wallet:'Wallet',store:'Store',vouchers:'Redeem vouchers',language:'العربية / English',terms:'Terms & Conditions',company:'About AlatherMiner',voucherTitle:'🎟️ AlatherCoin Voucher Store',voucherIntro:'Buy a digital voucher, then redeem its code and PIN to credit ALC.',voucherRate:'Store conversion rate',voucherPending:'Orders remain pending. A voucher is issued and credited only after payment is verified.',buyVoucher:'Buy a voucher',priceUSD:'Voucher value in USD',createOrder:'Create purchase order',redeemVoucher:'Redeem voucher',voucherCode:'Voucher code',voucherPin:'Voucher PIN (4–6 digits)',redeemButton:'Credit wallet',voucherDetails:'Voucher details after issuance',voucherFields:'Order ID, issue date, ALC balance, purchase cost, redemption code and PIN. Keep the code and PIN private.'}
+};
+function toggleLanguage(){const lang=document.documentElement.lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(ALC_I18N[lang][k])el.textContent=ALC_I18N[lang][k];});document.querySelectorAll('[data-en]').forEach(el=>{if(!el.dataset.ar)el.dataset.ar=el.innerHTML;el.innerHTML=lang==='en'?el.dataset.en:el.dataset.ar;});const menuEn={home:'🏠 Home',mining:'⛏️ Mining',tasks:'🎯 Tasks & Rewards',daily:'🎁 Daily Reward',faucet:'🚰 Faucet',ptc:'👁️ PTC',shortlinks:'🔗 Shortlinks',games:'🎮 Mini-Games',quests:'📋 Quests',referrals:'👥 Referrals',leaderboard:'🏆 Leaderboard',report:'📊 Reports',settings:'⚙️ Demo Settings',info:'ℹ️ AlatherCoins Info'};document.querySelectorAll('.menu-item').forEach(el=>{const m=(el.getAttribute('onclick')||'').match(/menuPage\('([^']+)'\)/);if(m){if(!el.dataset.ar)el.dataset.ar=el.innerHTML;el.innerHTML=lang==='en'?(menuEn[m[1]]||el.dataset.ar):el.dataset.ar;}});const bottomEn={'nav-profile':'👤 Profile','nav-wallet':'💰 Wallet','nav-store':'🛒 Miner Store','nav-control':'🎛️ Control Panel'};Object.keys(bottomEn).forEach(id=>{const el=document.getElementById(id);if(el){if(!el.dataset.ar)el.dataset.ar=el.innerHTML;el.innerHTML=lang==='en'?bottomEn[id]:el.dataset.ar;}});localStorage.setItem('alm_language',lang);}
+function applySavedLanguage(){const l=localStorage.getItem('alm_language');if(l&&l!==document.documentElement.lang)toggleLanguage();}
+function updateVoucherQuote(){const p=Number(document.getElementById('voucherPrice')?.value||1);const el=document.getElementById('voucherQuote');if(el)el.textContent=(document.documentElement.lang==='en'?'You will receive ':'ستحصل على ')+(p*10000).toLocaleString()+' ALC';}
+async function createVoucherOrder(){const out=document.getElementById('voucherOrderResult');try{if(!window.ALM_API)throw new Error('API client not loaded');const price=Number(document.getElementById('voucherPrice').value);const r=await ALM_API.createVoucherOrder(price);out.textContent=(document.documentElement.lang==='en'?'Order: ':'رقم الطلب: ')+(r.orderId||r.id||'')+' | '+(document.documentElement.lang==='en'?'Date: ':'التاريخ: ')+new Date(r.createdAt||Date.now()).toLocaleString()+' | '+(r.alcAmount||price*10000)+' ALC | '+(document.documentElement.lang==='en'?'Status: pending payment':'الحالة: بانتظار الدفع');}catch(e){out.textContent=(document.documentElement.lang==='en'?'Could not create order: ':'تعذر إنشاء الطلب: ')+e.message;}}
+async function redeemVoucher(){const out=document.getElementById('voucherRedeemResult');try{const code=document.getElementById('voucherCodeInput').value.trim();const pin=document.getElementById('voucherPinInput').value.trim();const r=await ALM_API.redeemVoucher(code,pin);out.textContent=(document.documentElement.lang==='en'?'Voucher redeemed. Credited: ':'تم شحن القسيمة. الرصيد المضاف: ')+r.amount+' ALC';document.getElementById('voucherCodeInput').value='';document.getElementById('voucherPinInput').value='';}catch(e){out.textContent=(document.documentElement.lang==='en'?'Redemption failed: ':'فشل الشحن: ')+e.message;}}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function showPage(page){
+
+  document
+    .querySelectorAll(".page")
+    .forEach(el=>{
+      el.classList.remove("active");
+    });
+
+  const target =
+    $("page-" + page);
+
+  if(target){
+    target.classList.add("active");
+  }
+
+  document
+    .querySelectorAll(
+      ".bottom-nav button"
+    )
+    .forEach(el=>{
+      el.classList.remove("active");
+    });
+
+  const nav =
+    $("nav-" + page);
+
+  if(nav){
+    nav.classList.add("active");
+  }
+
+  closeMenu();
+
+  render();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+function menuPage(page){
+  showPage(page);
+}
+
+
+function toggleMenu(){
+
+  $("menuOverlay")
+    .classList.toggle("show");
+
+}
+
+
+function closeMenu(event){
+
+  if(
+    event &&
+    event.target !==
+    $("menuOverlay")
+  ){
+
+    return;
+
+  }
+
+  $("menuOverlay")
+    .classList.remove("show");
+
+}
+
+
+/* =========================================================
+   LIVE LOOP
+========================================================= */
+
+setInterval(()=>{
+
+  if(state.mining){
+    settleMining();
+  }
+
+  updateTimerOnly();
+
+  render();
+
+},1000);
+
+
+/* =========================================================
+   VISIBILITY
+========================================================= */
+
+document.addEventListener(
+  "visibilitychange",
+  ()=>{
+
+    if(
+      document.visibilityState ===
+      "visible"
+    ){
+
+      settleMining();
+
+      render();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   PAGE EXIT
+========================================================= */
+
+window.addEventListener(
+  "beforeunload",
+  ()=>{
+
+    settleMining();
+
+    save();
+
+  }
+);
+
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+render();
+
+applySavedLanguage();
+showPage("home");
+
+</script>
+
+<script src="api.js"></script><script>
+window.AlatherPhase3={
+  productionReady:true,
+  merchantMode:"TEST",
+  async loginAndLoad(email,password){const r=await ALM_API.login(email,password);return ALM_API.account()},
+  async syncWallet(){return ALM_API.wallet()},
+  async syncMiners(){return {catalog:await ALM_API.catalog(),owned:await ALM_API.ownedMiners()}},
+  async createMinerOrder(minerId,currency="USDT"){return ALM_API.minerOrder(minerId,currency)},
+  async createUpgradeOrder(userMinerId,level,currency="USDT"){return ALM_API.upgradeOrder(userMinerId,level,currency)}
+};
+</script><script>window.AlatherPhase1={api:window.ALM_API,productionReady:true};</script></body>
+</html>
